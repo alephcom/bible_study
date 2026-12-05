@@ -33,7 +33,7 @@ function PassageDisplay({ results, highlight = false, searchTerms = null, bibleI
     const isParallel = bibleModules.length > 1
 
     return (
-      <div className={`passage-display ${isParallel ? 'parallel' : 'single'}`}>
+      <div className={`passage-display ${isParallel ? 'parallel' : 'single'} ${highlight ? 'mode-results' : 'mode-reading'}`}>
         {bibleModules.map(module => {
           // Get Bible name for this module
           const bibleName = bibleInfo?.[module] || formatBibleModule(module)
@@ -71,7 +71,7 @@ function PassageDisplay({ results, highlight = false, searchTerms = null, bibleI
   const isParallel = bibleModules.length > 1
 
   return (
-    <div className={`passage-display ${isParallel ? 'parallel' : 'single'}`}>
+    <div className={`passage-display ${isParallel ? 'parallel' : 'single'} ${highlight ? 'mode-results' : 'mode-reading'}`}>
       {bibleModules.map(module => {
         const passages = results[module]
         let passagesArray = Array.isArray(passages) ? passages : []
@@ -121,10 +121,11 @@ function extractBibleModules(passages) {
 }
 
 function PassageList({ passages, module, highlight, searchTerms }) {
+  const { t } = useTranslation()
   if (!passages || !Array.isArray(passages) || passages.length === 0) {
     return (
       <div className="passage-list">
-        <p className="passage-empty">No passages to display</p>
+        <p className="passage-empty">{t('passageDisplay.empty')}</p>
       </div>
     )
   }
@@ -170,7 +171,7 @@ function PassageList({ passages, module, highlight, searchTerms }) {
   if (Object.keys(grouped).length === 0) {
     return (
       <div className="passage-list">
-              <p className="passage-empty">{t('passageDisplay.noVerses')}</p>
+        <p className="passage-empty">{t('passageDisplay.noVerses')}</p>
       </div>
     )
   }
@@ -182,7 +183,8 @@ function PassageList({ passages, module, highlight, searchTerms }) {
         return (
           <div key={key} className="passage-chapter">
             <h3 className="passage-header">
-              {book} {chapter}
+              <span className="passage-header-book">{book}</span>{' '}
+              <span className="passage-header-chapter">{chapter}</span>
             </h3>
             <div className="passage-verses">
               {verses.map((verse, index) => (
@@ -216,13 +218,13 @@ function VerseDisplay({ verse, highlight, searchTerms }) {
   }
 
   return (
-    <div className="passage-verse">
-      <span className="verse-number">{verseNumber}</span>
+    <span className="passage-verse">
+      <sup className="verse-number">{verseNumber}</sup>
       <span
         className="verse-text"
         dangerouslySetInnerHTML={{ __html: displayText }}
-      />
-    </div>
+      />{' '}
+    </span>
   )
 }
 
