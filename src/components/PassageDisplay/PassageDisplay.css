@@ -1,192 +1,266 @@
 .passage-display {
-  margin: 0.25rem 0;
-  animation: fadeIn 0.4s ease-in;
+  animation: fadeIn 0.35s var(--ease);
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.passage-display.empty {
-  padding: 1rem 0.75rem;
+.passage-display.empty,
+.passage-empty {
+  padding: 2.5rem 1.5rem;
   text-align: center;
-  color: var(--text-secondary);
-  background: var(--bg-card);
-  border-radius: var(--radius-md);
-  border: 2px dashed var(--border);
+  color: var(--text-tertiary);
+  font-style: italic;
+  background: var(--bg-sunken);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
 }
 
+/* ---------- Layout ---------- */
 .passage-display.single {
-  max-width: 900px;
+  max-width: 760px;
   margin: 0 auto;
 }
 
 .passage-display.parallel {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.25rem;
+  align-items: start;
 }
 
+/* The "page" each translation is printed on */
 .passage-display-bible {
-  border: 2px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 0.75rem;
+  position: relative;
+  padding: 2.5rem 3rem 2.75rem;
   background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
-  transition: all 0.3s;
-  display: flex;
-  flex-direction: column;
 }
 
-.passage-display-bible:hover {
-  box-shadow: var(--shadow-lg);
-  border-color: var(--primary-light);
+.passage-display.parallel .passage-display-bible {
+  padding: 1.75rem 2rem 2rem;
 }
 
+/* ---------- Translation label (parallel view) ---------- */
 .bible-version-header {
-  margin-bottom: 0.5rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 2px solid var(--primary);
+  margin-bottom: 1.25rem;
 }
 
 .bible-version-title {
-  margin: 0;
-  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  color: var(--primary);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-radius: var(--radius-full);
 }
 
-.passage-list {
-  width: 100%;
-}
-
-.passage-chapter {
-  margin-bottom: 0.75rem;
-}
-
-.passage-chapter:last-child {
-  margin-bottom: 0;
+/* ---------- Chapter heading ---------- */
+.passage-chapter + .passage-chapter {
+  margin-top: 2.25rem;
 }
 
 .passage-header {
-  font-size: 1.125rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-  padding-bottom: 0.25rem;
-  border-bottom: 2px solid var(--primary);
-  color: var(--text-primary);
-  letter-spacing: -0.02em;
   display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.passage-header::before {
-  content: '';
-  width: 4px;
-  height: 100%;
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-  border-radius: 2px;
-}
-
-.passage-verses {
-  line-height: 1.5;
-  font-size: 1rem;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+  font-family: var(--font-scripture);
+  font-weight: 500;
   color: var(--text-primary);
+}
+
+.passage-header-book {
+  font-size: 1.75rem;
+  letter-spacing: -0.01em;
+}
+
+.passage-header-chapter {
+  font-size: 1.75rem;
+  color: var(--primary);
+}
+
+.mode-reading .passage-header {
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  margin-bottom: 1.75rem;
+  text-align: center;
+}
+
+.mode-reading .passage-header-book {
+  font-size: 0.8125rem;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.mode-reading .passage-header-chapter {
+  font-size: 3rem;
+  line-height: 1;
   font-weight: 400;
 }
 
-.passage-verse {
-  margin-bottom: 0.25rem;
-  display: flex;
-  gap: 0.5rem;
-  padding: 0.125rem 0;
-  border-left: 3px solid transparent;
-  padding-left: 0.5rem;
-  transition: all 0.2s;
+.mode-reading .passage-header::after {
+  content: '';
+  width: 48px;
+  height: 2px;
+  margin-top: 0.85rem;
+  background: var(--gold);
+  border-radius: 2px;
+  opacity: 0.8;
 }
 
-.passage-verse:hover {
-  border-left-color: var(--primary-light);
-  background: var(--bg-secondary);
-  border-radius: var(--radius-sm);
-  margin-left: -0.5rem;
-  padding-left: 0.5rem;
+.parallel.mode-reading .passage-header-chapter {
+  font-size: 2.25rem;
 }
 
-.passage-verse:last-child {
-  margin-bottom: 0;
+/* ---------- Verses ---------- */
+.passage-verses {
+  font-family: var(--font-scripture);
+  font-size: 1.1875rem;
+  line-height: 1.85;
+  color: var(--text-primary);
+  font-optical-sizing: auto;
+  hanging-punctuation: first;
+}
+
+.parallel .passage-verses {
+  font-size: 1.0625rem;
+  line-height: 1.8;
 }
 
 .verse-number {
-  font-weight: 700;
+  font-family: var(--font-ui);
+  font-size: 0.62em;
+  font-weight: 600;
   color: var(--primary);
-  flex-shrink: 0;
-  min-width: 2.5rem;
-  font-size: 0.875rem;
-  padding-top: 0.25rem;
-  opacity: 0.8;
+  opacity: 0.85;
+  vertical-align: 0.55em;
+  line-height: 0;
+  margin-right: 0.2em;
   font-variant-numeric: tabular-nums;
+  user-select: none;
 }
 
 .verse-text {
+  color: var(--text-primary);
+}
+
+/* Reading mode: continuous prose, verse highlight on hover */
+.mode-reading .passage-verse {
+  border-radius: 3px;
+  transition: background-color 0.15s;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.mode-reading .passage-verse:hover {
+  background: var(--gold-soft);
+}
+
+.mode-reading .passage-verse:first-child .verse-number {
+  margin-left: 0;
+}
+
+/* Results mode: one verse per row with a gutter for verse numbers */
+.mode-results .passage-verse {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  margin: 0 -0.75rem;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s;
+}
+
+.mode-results .passage-verse + .passage-verse {
+  border-top: 1px solid var(--border-light);
+}
+
+.mode-results .passage-verse:hover {
+  background: var(--bg-sunken);
+}
+
+.mode-results .verse-number {
+  flex-shrink: 0;
+  min-width: 2rem;
+  padding-top: 0.55em;
+  font-size: 0.75rem;
+  vertical-align: baseline;
+  line-height: 1.2;
+  text-align: right;
+}
+
+.mode-results .verse-text {
   flex: 1;
-  text-align: left;
-  color: var(--text-primary);
-  font-weight: 400;
 }
 
-/* Highlighting styles */
-.verse-text mark.search-highlight {
-  background: linear-gradient(135deg, #fef08a 0%, #fde047 100%);
-  padding: 0;
-  border-radius: 2px;
+.mode-results .passage-display-bible {
+  padding: 1.75rem 2rem;
+}
+
+.mode-results .passage-header {
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.mode-results .passage-header-book,
+.mode-results .passage-header-chapter {
+  font-size: 1.25rem;
+}
+
+.mode-results .passage-chapter + .passage-chapter {
+  margin-top: 1.75rem;
+}
+
+/* ---------- Search highlights ---------- */
+.verse-text mark,
+.verse-text b {
+  padding: 0.05em 0.12em;
+  margin: 0 -0.12em;
+  background: var(--highlight-bg);
+  color: var(--highlight-text);
   font-weight: 600;
-  color: var(--text-primary);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
-@media (prefers-color-scheme: dark) {
-  .passage-display-bible {
-    background: var(--bg-card);
-    border-color: var(--border);
-  }
-
-  .passage-verse:hover {
-    background: var(--bg-tertiary);
-  }
-
-  .verse-text mark.search-highlight {
-    background: linear-gradient(135deg, #713f12 0%, #854d0e 100%);
-    color: #fde047;
-  }
+/* Nested highlight (app <mark> around API <b>, or vice versa) */
+.verse-text mark mark,
+.verse-text mark b,
+.verse-text b mark,
+.verse-text b b {
+  padding: 0;
+  margin: 0;
+  background: none;
+  border-radius: 0;
 }
 
-@media (max-width: 768px) {
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
   .passage-display.parallel {
     grid-template-columns: 1fr;
-    gap: 1rem;
+  }
+
+  .passage-display-bible,
+  .passage-display.parallel .passage-display-bible,
+  .mode-results .passage-display-bible {
+    padding: 1.5rem 1.25rem 1.75rem;
   }
 
   .passage-verses {
-    font-size: 1rem;
-    line-height: 1.6;
+    font-size: 1.0625rem;
+    line-height: 1.8;
   }
 
-  .passage-display-bible {
-    padding: 1rem;
-  }
-
-  .passage-header {
-    font-size: 1.125rem;
+  .mode-reading .passage-header-chapter {
+    font-size: 2.5rem;
   }
 }

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { getBibles } from '../../services/api'
 import { formatBibleName } from '../../utils/formatters'
 import { getUserLanguage } from '../../utils/language'
+import { cleanLabel } from '../../utils/formatters'
 import TomSelect from 'tom-select'
 import 'tom-select/dist/css/tom-select.css'
 import './BibleSelector.css'
@@ -270,8 +271,8 @@ function BibleSelector({ selectedBibles = [], onSelectionChange, allowMultiple =
   return (
     <div className="bible-selector">
       <div className="bible-selector-header">
-        <label htmlFor="bible-select">
-          {allowMultiple ? t('searchForm.selectBiblesMultiple') : t('searchForm.selectBibles')}
+        <label htmlFor="bible-select" className="field-label">
+          {cleanLabel(allowMultiple ? t('searchForm.selectBiblesMultiple') : t('searchForm.selectBibles'))}
         </label>
       </div>
 

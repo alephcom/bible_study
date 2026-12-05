@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **Visual redesign**: warm paper-and-ink theme with a wine accent, replacing the generic indigo look
+  - Scripture set in the Literata serif as flowing prose with superscript verse numbers
+  - Search results keep one verse per row, with refined keyword highlights
+  - Segmented tab control with icons; larger reference/search input; options and submit share one row
+  - Restyled Bible version chips and dropdown; custom book/chapter selects
+  - Floating cookie card instead of a full-width bar
+  - Reworked dark mode across all components; reduced-motion support
+
+### Added
+- Previous/next chapter buttons below chapters in Browse
+- App logo and favicon
+
+### Fixed
+- Duplicate chapter heading in Browse
+- Missing translation function in the passage list's empty states
+
 ## [1.0.1] - 2024-12-20
 
 ### Added

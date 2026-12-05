@@ -110,3 +110,11 @@ export default {
   formatBibleName,
 }
 
+
+/**
+ * Remove a trailing colon from a translated label (e.g. "Book:" -> "Book").
+ * Labels are rendered above their fields, so the colon is redundant.
+ * @param {string} label
+ * @returns {string}
+ */
+export const cleanLabel = (label) => (typeof label === 'string' ? label.replace(/\s*[:：]\s*$/, '') : label)

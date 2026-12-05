@@ -10,6 +10,7 @@ import { getSelectedBibles, saveSelectedBibles, hasCookieConsent } from '../../u
 import { getBibleDisplayName } from '../../utils/bibleInfo'
 import { getDefaultBibleModules } from '../../utils/language'
 import { getUrlState, buildUrlState } from '../../utils/urlState'
+import { cleanLabel } from '../../utils/formatters'
 import './SearchPage.css'
 
 function SearchPage() {
@@ -454,8 +455,10 @@ function SearchPage() {
     <div className="search-page">
       <div className="search-page-content">
         {/* Tab Navigation */}
-        <div className="page-tabs">
+        <div className="page-tabs" role="tablist">
           <button
+            role="tab"
+            aria-selected={activeTab === 'lookup'}
             className={`tab-button ${activeTab === 'lookup' ? 'active' : ''}`}
             onClick={() => {
               setActiveTab('lookup')
@@ -469,9 +472,12 @@ function SearchPage() {
               })
             }}
           >
-            {t('tabs.lookup')}
+            <svg className="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>
+            <span>{t('tabs.lookup')}</span>
           </button>
           <button
+            role="tab"
+            aria-selected={activeTab === 'search'}
             className={`tab-button ${activeTab === 'search' ? 'active' : ''}`}
             onClick={() => {
               setActiveTab('search')
@@ -485,9 +491,12 @@ function SearchPage() {
               })
             }}
           >
-            {t('tabs.search')}
+            <svg className="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span>{t('tabs.search')}</span>
           </button>
           <button
+            role="tab"
+            aria-selected={activeTab === 'browse'}
             className={`tab-button ${activeTab === 'browse' ? 'active' : ''}`}
             onClick={() => {
               setActiveTab('browse')
@@ -500,7 +509,8 @@ function SearchPage() {
               })
             }}
           >
-            {t('tabs.browse')}
+            <svg className="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
+            <span>{t('tabs.browse')}</span>
           </button>
         </div>
 
@@ -600,7 +610,7 @@ function SearchPage() {
             <div className="browse-controls">
               <div className="browse-selectors">
                 <div className="browser-selector-group">
-                  <label htmlFor="book-select">{t('browse.book')}</label>
+                  <label htmlFor="book-select">{cleanLabel(t('browse.book'))}</label>
                   <div className="book-navigation">
                     <button
                       onClick={handlePreviousBook}
@@ -650,7 +660,7 @@ function SearchPage() {
 
                 {selectedBook && (
                   <div className="browser-selector-group">
-                    <label htmlFor="chapter-select">{t('browse.chapter')}</label>
+                    <label htmlFor="chapter-select">{cleanLabel(t('browse.chapter'))}</label>
                     <div className="chapter-navigation">
                       <button
                         onClick={handlePreviousChapter}
@@ -718,16 +728,30 @@ function SearchPage() {
 
             {!browseLoading && !browseError && results && selectedBook && (
               <div className="search-page-results">
-                <div className="browse-header">
-                  <h2>
-                    {selectedBook.name} {selectedChapter}
-                  </h2>
-                </div>
                 <PassageDisplay
                   results={results}
                   highlight={false}
                   bibleInfo={bibleInfo}
                 />
+                <nav className="chapter-pager" aria-label={cleanLabel(t('browse.chapter'))}>
+                  <button
+                    onClick={handlePreviousChapter}
+                    disabled={selectedChapter <= 1 && isFirstBook}
+                    className="chapter-pager-button"
+                  >
+                    <span aria-hidden="true">←</span> {t('browse.previousChapter')}
+                  </button>
+                  <span className="chapter-pager-current">
+                    {selectedBook.name} {selectedChapter}
+                  </span>
+                  <button
+                    onClick={handleNextChapter}
+                    disabled={selectedChapter >= selectedBook.chapters && isLastBook}
+                    className="chapter-pager-button"
+                  >
+                    {t('browse.nextChapter')} <span aria-hidden="true">→</span>
+                  </button>
+                </nav>
               </div>
             )}
 
