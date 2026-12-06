@@ -28,7 +28,8 @@
     "searching": "Søger...",
     "alertSelectBible": "Vælg venligst mindst én bibelversion",
     "alertEnterReference": "Indtast venligst en bibelhenvisning",
-    "alertEnterSearch": "Indtast venligst søgeord"
+    "alertEnterSearch": "Indtast venligst søgeord",
+    "edit": "Rediger"
   },
   "bibleSelector": {
     "loading": "Indlæser bibelversioner...",
@@ -81,5 +82,19 @@
     "message": "Vi bruger cookies til at huske dine valgte bibelversioner for en bedre oplevelse. Ingen personlige oplysninger indsamles eller deles.",
     "accept": "Accepter",
     "decline": "Afvis"
+  },
+  "reader": {
+    "settings": "Læseindstillinger",
+    "textSize": "Tekststørrelse",
+    "decrease": "Mindre tekst",
+    "increase": "Større tekst",
+    "layout": "Layout",
+    "paragraph": "Afsnit",
+    "verseByVerse": "Ét vers pr. linje",
+    "theme": "Tema",
+    "themeAuto": "Auto",
+    "themeLight": "Lyst",
+    "themeSepia": "Sepia",
+    "themeDark": "Mørkt"
   }
 }

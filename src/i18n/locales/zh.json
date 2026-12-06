@@ -28,7 +28,8 @@
     "searching": "搜索中...",
     "alertSelectBible": "请至少选择一个圣经版本",
     "alertEnterReference": "请输入圣经参考",
-    "alertEnterSearch": "请输入搜索词"
+    "alertEnterSearch": "请输入搜索词",
+    "edit": "编辑"
   },
   "bibleSelector": {
     "loading": "正在加载圣经版本...",
@@ -81,5 +82,19 @@
     "message": "我们使用 cookie 来记住您选择的圣经版本以获得更好的体验。不收集或共享个人信息。",
     "accept": "接受",
     "decline": "拒绝"
+  },
+  "reader": {
+    "settings": "阅读设置",
+    "textSize": "文字大小",
+    "decrease": "缩小文字",
+    "increase": "放大文字",
+    "layout": "布局",
+    "paragraph": "段落",
+    "verseByVerse": "每行一节",
+    "theme": "主题",
+    "themeAuto": "自动",
+    "themeLight": "浅色",
+    "themeSepia": "棕褐色",
+    "themeDark": "深色"
   }
 }

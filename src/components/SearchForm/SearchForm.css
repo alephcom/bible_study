@@ -193,6 +193,89 @@
   animation: spin 0.7s linear infinite;
 }
 
+/* ---------- Collapsed summary (shown once a passage is on screen) ---------- */
+.search-form-summary {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.5rem 0.6rem 0.5rem 1.1rem;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  text-align: start;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow);
+  animation: fadeIn 0.25s var(--ease);
+}
+
+.search-form-summary:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.search-form-summary-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.search-form-summary-query {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-scripture);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.search-form-summary-versions {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-tertiary);
+}
+
+.search-form-summary-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-full);
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.search-form-summary-edit svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.search-form-summary:hover .search-form-summary-edit {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
 @media (max-width: 560px) {
   .search-form {
     padding: 1.125rem;

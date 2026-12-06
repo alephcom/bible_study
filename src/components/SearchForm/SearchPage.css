@@ -311,6 +311,7 @@
 
 /* Keep the controls on the same reading column as single passages */
 .search-page-content > .search-form,
+.search-page-content > .search-form-summary,
 .search-page-content > .browse-controls {
   width: 100%;
   max-width: 760px;

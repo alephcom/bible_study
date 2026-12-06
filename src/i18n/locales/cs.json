@@ -28,7 +28,8 @@
     "searching": "Hledání...",
     "alertSelectBible": "Prosím vyberte alespoň jednu verzi Bible",
     "alertEnterReference": "Prosím zadejte biblický odkaz",
-    "alertEnterSearch": "Prosím zadejte vyhledávací termíny"
+    "alertEnterSearch": "Prosím zadejte vyhledávací termíny",
+    "edit": "Upravit"
   },
   "bibleSelector": {
     "loading": "Načítání verzí Bible...",
@@ -81,5 +82,19 @@
     "message": "Používáme cookies k zapamatování vašich vybraných verzí Bible pro lepší zážitek. Žádné osobní údaje nejsou shromažďovány ani sdíleny.",
     "accept": "Přijmout",
     "decline": "Odmítnout"
+  },
+  "reader": {
+    "settings": "Nastavení čtení",
+    "textSize": "Velikost textu",
+    "decrease": "Menší text",
+    "increase": "Větší text",
+    "layout": "Rozvržení",
+    "paragraph": "Odstavec",
+    "verseByVerse": "Jeden verš na řádek",
+    "theme": "Motiv",
+    "themeAuto": "Auto",
+    "themeLight": "Světlý",
+    "themeSepia": "Sépie",
+    "themeDark": "Tmavý"
   }
 }

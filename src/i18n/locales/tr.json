@@ -28,7 +28,8 @@
     "searching": "Aranıyor...",
     "alertSelectBible": "Lütfen en az bir İncil sürümü seçin",
     "alertEnterReference": "Lütfen bir İncil referansı girin",
-    "alertEnterSearch": "Lütfen arama terimleri girin"
+    "alertEnterSearch": "Lütfen arama terimleri girin",
+    "edit": "Düzenle"
   },
   "bibleSelector": {
     "loading": "İncil sürümleri yükleniyor...",
@@ -81,5 +82,19 @@
     "message": "Daha iyi bir deneyim için seçtiğiniz İncil sürümlerini hatırlamak üzere çerezler kullanıyoruz. Hiçbir kişisel bilgi toplanmaz veya paylaşılmaz.",
     "accept": "Kabul Et",
     "decline": "Reddet"
+  },
+  "reader": {
+    "settings": "Okuma ayarları",
+    "textSize": "Metin boyutu",
+    "decrease": "Daha küçük metin",
+    "increase": "Daha büyük metin",
+    "layout": "Düzen",
+    "paragraph": "Paragraf",
+    "verseByVerse": "Satır başına bir ayet",
+    "theme": "Tema",
+    "themeAuto": "Otomatik",
+    "themeLight": "Açık",
+    "themeSepia": "Sepya",
+    "themeDark": "Koyu"
   }
 }

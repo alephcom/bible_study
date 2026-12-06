@@ -208,13 +208,11 @@
   background: var(--primary-dark);
 }
 
-@media (prefers-color-scheme: dark) {
-  .bible-selector .ts-wrapper.multi .ts-control > div {
-    color: var(--primary-light);
-  }
+[data-theme='dark'] .bible-selector .ts-wrapper.multi .ts-control > div {
+  color: var(--primary-light);
+}
 
-  .bible-selector .ts-dropdown [data-selectable].option:hover,
-  .bible-selector .ts-dropdown .active {
-    color: var(--primary-light);
-  }
+[data-theme='dark'] .bible-selector .ts-dropdown [data-selectable].option:hover,
+[data-theme='dark'] .bible-selector .ts-dropdown .active {
+  color: var(--primary-light);
 }

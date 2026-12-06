@@ -28,7 +28,8 @@
     "searching": "Wyszukiwanie...",
     "alertSelectBible": "Wybierz przynajmniej jedną wersję Biblii",
     "alertEnterReference": "Wprowadź odniesienie biblijne",
-    "alertEnterSearch": "Wprowadź słowa kluczowe"
+    "alertEnterSearch": "Wprowadź słowa kluczowe",
+    "edit": "Edytuj"
   },
   "bibleSelector": {
     "loading": "Ładowanie wersji Biblii...",
@@ -81,5 +82,19 @@
     "message": "Używamy plików cookie do zapamiętywania wybranych przez Ciebie wersji Biblii, aby zapewnić lepsze doświadczenie. Żadne dane osobowe nie są zbierane ani udostępniane.",
     "accept": "Akceptuj",
     "decline": "Odrzuć"
+  },
+  "reader": {
+    "settings": "Ustawienia czytania",
+    "textSize": "Rozmiar tekstu",
+    "decrease": "Mniejszy tekst",
+    "increase": "Większy tekst",
+    "layout": "Układ",
+    "paragraph": "Akapit",
+    "verseByVerse": "Jeden werset w wierszu",
+    "theme": "Motyw",
+    "themeAuto": "Auto",
+    "themeLight": "Jasny",
+    "themeSepia": "Sepia",
+    "themeDark": "Ciemny"
   }
 }

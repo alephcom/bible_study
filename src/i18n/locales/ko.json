@@ -28,7 +28,8 @@
     "searching": "검색 중...",
     "alertSelectBible": "최소 하나의 성경 버전을 선택하세요",
     "alertEnterReference": "성경 참조를 입력하세요",
-    "alertEnterSearch": "검색어를 입력하세요"
+    "alertEnterSearch": "검색어를 입력하세요",
+    "edit": "편집"
   },
   "bibleSelector": {
     "loading": "성경 버전 로딩 중...",
@@ -81,5 +82,19 @@
     "message": "더 나은 경험을 위해 선택한 성경 버전을 기억하기 위해 쿠키를 사용합니다. 개인 정보는 수집되거나 공유되지 않습니다.",
     "accept": "동의",
     "decline": "거부"
+  },
+  "reader": {
+    "settings": "읽기 설정",
+    "textSize": "글자 크기",
+    "decrease": "글자 작게",
+    "increase": "글자 크게",
+    "layout": "레이아웃",
+    "paragraph": "문단",
+    "verseByVerse": "한 줄에 한 절",
+    "theme": "테마",
+    "themeAuto": "자동",
+    "themeLight": "밝게",
+    "themeSepia": "세피아",
+    "themeDark": "어둡게"
   }
 }

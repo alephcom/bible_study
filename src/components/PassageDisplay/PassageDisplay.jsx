@@ -32,28 +32,32 @@ function PassageDisplay({ results, highlight = false, searchTerms = null, bibleI
     const bibleModules = extractBibleModules(results)
     const isParallel = bibleModules.length > 1
 
+    if (isParallel) {
+      return (
+        <ParallelPassage
+          columns={bibleModules.map(module => ({
+            module,
+            name: bibleInfo?.[module] || formatBibleModule(module),
+            verses: extractVerses(results, module),
+          }))}
+          highlight={highlight}
+          searchTerms={searchTerms}
+        />
+      )
+    }
+
+    const module = bibleModules[0]
+
     return (
-      <div className={`passage-display ${isParallel ? 'parallel' : 'single'} ${highlight ? 'mode-results' : 'mode-reading'}`}>
-        {bibleModules.map(module => {
-          // Get Bible name for this module
-          const bibleName = bibleInfo?.[module] || formatBibleModule(module)
-          
-          return (
-            <div key={module} className="passage-display-bible">
-              {isParallel && (
-                <div className="bible-version-header">
-                  <h4 className="bible-version-title">{bibleName}</h4>
-                </div>
-              )}
-              <PassageList
-                passages={results}
-                module={module}
-                highlight={highlight}
-                searchTerms={searchTerms}
-              />
-            </div>
-          )
-        })}
+      <div className={`passage-display single ${highlight ? 'mode-results' : 'mode-reading'}`}>
+        <div className="passage-display-bible">
+          <PassageList
+            passages={results}
+            module={module}
+            highlight={highlight}
+            searchTerms={searchTerms}
+          />
+        </div>
       </div>
     )
   }
@@ -68,37 +72,33 @@ function PassageDisplay({ results, highlight = false, searchTerms = null, bibleI
     )
   }
 
-  const isParallel = bibleModules.length > 1
+  if (bibleModules.length > 1) {
+    return (
+      <ParallelPassage
+        columns={bibleModules.map(module => ({
+          module,
+          name: bibleInfo?.[module] || formatBibleModule(module),
+          verses: extractVerses(Array.isArray(results[module]) ? results[module] : [], module),
+        }))}
+        highlight={highlight}
+        searchTerms={searchTerms}
+      />
+    )
+  }
+
+  const module = bibleModules[0]
+  const passagesArray = Array.isArray(results[module]) ? results[module] : []
 
   return (
-    <div className={`passage-display ${isParallel ? 'parallel' : 'single'} ${highlight ? 'mode-results' : 'mode-reading'}`}>
-      {bibleModules.map(module => {
-        const passages = results[module]
-        let passagesArray = Array.isArray(passages) ? passages : []
-        
-        if (passagesArray.length === 0) {
-          return null
-        }
-
-        // Get Bible name for this module
-        const bibleName = bibleInfo?.[module] || formatBibleModule(module)
-
-        return (
-          <div key={module} className="passage-display-bible">
-            {isParallel && (
-              <div className="bible-version-header">
-                <h4 className="bible-version-title">{bibleName}</h4>
-              </div>
-            )}
-            <PassageList
-              passages={passagesArray}
-              module={module}
-              highlight={highlight}
-              searchTerms={searchTerms}
-            />
-          </div>
-        )
-      })}
+    <div className={`passage-display single ${highlight ? 'mode-results' : 'mode-reading'}`}>
+      <div className="passage-display-bible">
+        <PassageList
+          passages={passagesArray}
+          module={module}
+          highlight={highlight}
+          searchTerms={searchTerms}
+        />
+      </div>
     </div>
   )
 }
@@ -120,19 +120,17 @@ function extractBibleModules(passages) {
   return Array.from(modules)
 }
 
-function PassageList({ passages, module, highlight, searchTerms }) {
-  const { t } = useTranslation()
-  if (!passages || !Array.isArray(passages) || passages.length === 0) {
-    return (
-      <div className="passage-list">
-        <p className="passage-empty">{t('passageDisplay.empty')}</p>
-      </div>
-    )
+/**
+ * Flatten the nested passage structure into a sorted list of verses
+ * for a single Bible module
+ */
+function extractVerses(passages, module) {
+  const extractedVerses = []
+
+  if (!Array.isArray(passages)) {
+    return extractedVerses
   }
 
-  // Extract verses for this specific module from the nested structure
-  const extractedVerses = []
-  
   passages.forEach(passage => {
     if (!passage.verses || !passage.verses[module]) {
       return
@@ -140,11 +138,11 @@ function PassageList({ passages, module, highlight, searchTerms }) {
 
     const moduleVerses = passage.verses[module]
     const bookName = passage.book_name || passage.book_short || 'Unknown'
-    
+
     // Iterate through chapters
     Object.keys(moduleVerses).forEach(chapterNum => {
       const chapterVerses = moduleVerses[chapterNum]
-      
+
       // Iterate through verses in this chapter
       Object.keys(chapterVerses).forEach(verseNum => {
         const verse = chapterVerses[verseNum]
@@ -164,6 +162,128 @@ function PassageList({ passages, module, highlight, searchTerms }) {
     if (a.chapter !== b.chapter) return a.chapter - b.chapter
     return a.verse - b.verse
   })
+
+  return extractedVerses
+}
+
+/**
+ * Line up the verses of several translations so that each row holds the
+ * same verse in every translation (a verse missing from one translation
+ * leaves an empty cell rather than shifting the rest out of step)
+ */
+function alignVerses(columns) {
+  const chapters = new Map()
+
+  columns.forEach(({ module, verses }) => {
+    verses.forEach(verse => {
+      if (!verse || !verse.text) {
+        return
+      }
+
+      const chapterKey = `${verse.book_name}-${verse.chapter}`
+      if (!chapters.has(chapterKey)) {
+        chapters.set(chapterKey, {
+          key: chapterKey,
+          book: verse.book_name,
+          bookOrder: verse.book || 0,
+          chapter: verse.chapter,
+          rows: new Map(),
+        })
+      }
+
+      const rows = chapters.get(chapterKey).rows
+      if (!rows.has(verse.verse)) {
+        rows.set(verse.verse, { number: verse.verse, cells: {} })
+      }
+      rows.get(verse.verse).cells[module] = verse
+    })
+  })
+
+  return Array.from(chapters.values())
+    .sort((a, b) => a.bookOrder - b.bookOrder || a.chapter - b.chapter)
+    .map(chapter => ({
+      ...chapter,
+      rows: Array.from(chapter.rows.values()).sort((a, b) => a.number - b.number),
+    }))
+}
+
+/**
+ * Side-by-side translations with every verse aligned across the columns
+ */
+function ParallelPassage({ columns, highlight, searchTerms }) {
+  const { t } = useTranslation()
+  const chapters = alignVerses(columns)
+
+  if (chapters.length === 0) {
+    return (
+      <div className="passage-display empty">
+        <p>{t('passageDisplay.empty')}</p>
+      </div>
+    )
+  }
+
+  return (
+    <div
+      className={`passage-display parallel ${highlight ? 'mode-results' : 'mode-reading'}`}
+      style={{ '--parallel-columns': columns.length }}
+    >
+      <div className="passage-display-bible">
+        <div className="parallel-versions" aria-hidden="true">
+          {columns.map(({ module, name }) => (
+            <div key={module} className="parallel-version">
+              <span className="bible-version-title" title={name}>{name}</span>
+            </div>
+          ))}
+        </div>
+
+        {chapters.map(({ key, book, chapter, rows }) => (
+          <div key={key} className="passage-chapter">
+            <h3 className="passage-header">
+              <span className="passage-header-book">{book}</span>{' '}
+              <span className="passage-header-chapter">{chapter}</span>
+            </h3>
+            <div className="passage-verses parallel-verses">
+              {rows.map(row => (
+                <div key={row.number} className="parallel-row">
+                  {columns.map(({ module, name }) => {
+                    const verse = row.cells[module]
+                    return (
+                      <div key={module} className={`parallel-cell ${verse ? '' : 'missing'}`}>
+                        <span className="parallel-cell-version">{formatBibleModule(module)}</span>
+                        <span className="visually-hidden">{name}: </span>
+                        {verse ? (
+                          <VerseDisplay
+                            verse={verse}
+                            highlight={highlight}
+                            searchTerms={searchTerms}
+                          />
+                        ) : (
+                          <span className="parallel-cell-empty" aria-hidden="true">—</span>
+                        )}
+                      </div>
+                    )
+                  })}
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function PassageList({ passages, module, highlight, searchTerms }) {
+  const { t } = useTranslation()
+  if (!passages || !Array.isArray(passages) || passages.length === 0) {
+    return (
+      <div className="passage-list">
+        <p className="passage-empty">{t('passageDisplay.empty')}</p>
+      </div>
+    )
+  }
+
+  const extractedVerses = extractVerses(passages, module)
 
   // Group by book and chapter for display
   const grouped = groupVersesByBookAndChapter(extractedVerses)

@@ -20,10 +20,7 @@
 }
 
 .passage-display.parallel {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 1.25rem;
-  align-items: start;
+  --parallel-gap: 2.5rem;
 }
 
 /* The "page" each translation is printed on */
@@ -37,17 +34,91 @@
 }
 
 .passage-display.parallel .passage-display-bible {
-  padding: 1.75rem 2rem 2rem;
+  padding: 0 2.25rem 2.25rem;
+}
+
+/* ---------- Parallel view: one row per verse ---------- */
+.parallel-versions,
+.parallel-row {
+  display: grid;
+  grid-template-columns: repeat(var(--parallel-columns, 2), minmax(0, 1fr));
+  column-gap: var(--parallel-gap);
+}
+
+/* Translation labels stay in view while the columns scroll */
+.parallel-versions {
+  position: sticky;
+  top: var(--header-height, 59px);
+  z-index: 5;
+  margin: 0 -2.25rem 1.75rem;
+  padding: 0.85rem 2.25rem;
+  background: color-mix(in srgb, var(--bg-card) 92%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-light);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.parallel-version {
+  min-width: 0;
+}
+
+.parallel-row {
+  padding: 0.45rem 0.75rem;
+  margin: 0 -0.75rem;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s;
+}
+
+.parallel-row + .parallel-row {
+  border-top: 1px solid var(--border-light);
+}
+
+.parallel-row:hover {
+  background: var(--gold-soft);
+}
+
+.parallel-cell {
+  position: relative;
+  min-width: 0;
+}
+
+/* Hairline between translations */
+.parallel-cell + .parallel-cell::before {
+  content: '';
+  position: absolute;
+  top: 0.35em;
+  bottom: 0.35em;
+  inset-inline-start: calc(var(--parallel-gap) / -2);
+  width: 1px;
+  background: var(--border-light);
+}
+
+.parallel-cell-version {
+  display: none;
+}
+
+.parallel-cell-empty {
+  color: var(--text-tertiary);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* ---------- Translation label (parallel view) ---------- */
-.bible-version-header {
-  margin-bottom: 1.25rem;
-}
-
 .bible-version-title {
-  display: inline-flex;
-  align-items: center;
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: top;
   padding: 0.25rem 0.7rem;
   font-size: 0.75rem;
   font-weight: 700;
@@ -123,7 +194,7 @@
 /* ---------- Verses ---------- */
 .passage-verses {
   font-family: var(--font-scripture);
-  font-size: 1.1875rem;
+  font-size: calc(1.1875rem * var(--reader-scale, 1));
   line-height: 1.85;
   color: var(--text-primary);
   font-optical-sizing: auto;
@@ -131,8 +202,8 @@
 }
 
 .parallel .passage-verses {
-  font-size: 1.0625rem;
-  line-height: 1.8;
+  font-size: calc(1.0625rem * var(--reader-scale, 1));
+  line-height: 1.75;
 }
 
 .verse-number {
@@ -168,8 +239,21 @@
   margin-left: 0;
 }
 
+/* Parallel rows carry the hover highlight instead of single verses */
+.parallel .passage-verse:hover {
+  background: none;
+}
+
+/* Reading setting "verse per line": each verse starts on its own line */
+[data-verse-layout='lines'] .single.mode-reading .passage-verse {
+  display: block;
+  padding: 0.3rem 0.6rem;
+  margin: 0 -0.6rem;
+  border-radius: var(--radius-sm);
+}
+
 /* Results mode: one verse per row with a gutter for verse numbers */
-.mode-results .passage-verse {
+.single.mode-results .passage-verse {
   display: flex;
   gap: 0.75rem;
   padding: 0.5rem 0.75rem;
@@ -178,15 +262,15 @@
   transition: background-color 0.15s;
 }
 
-.mode-results .passage-verse + .passage-verse {
+.single.mode-results .passage-verse + .passage-verse {
   border-top: 1px solid var(--border-light);
 }
 
-.mode-results .passage-verse:hover {
+.single.mode-results .passage-verse:hover {
   background: var(--bg-sunken);
 }
 
-.mode-results .verse-number {
+.single.mode-results .verse-number {
   flex-shrink: 0;
   min-width: 2rem;
   padding-top: 0.55em;
@@ -196,11 +280,11 @@
   text-align: right;
 }
 
-.mode-results .verse-text {
+.single.mode-results .verse-text {
   flex: 1;
 }
 
-.mode-results .passage-display-bible {
+.single.mode-results .passage-display-bible {
   padding: 1.75rem 2rem;
 }
 
@@ -245,22 +329,54 @@
 
 /* ---------- Responsive ---------- */
 @media (max-width: 720px) {
-  .passage-display.parallel {
-    grid-template-columns: 1fr;
+  .passage-display-bible,
+  .single.mode-results .passage-display-bible {
+    padding: 1.5rem 1.25rem 1.75rem;
   }
 
-  .passage-display-bible,
-  .passage-display.parallel .passage-display-bible,
-  .mode-results .passage-display-bible {
+  .passage-display.parallel .passage-display-bible {
     padding: 1.5rem 1.25rem 1.75rem;
   }
 
   .passage-verses {
-    font-size: 1.0625rem;
+    font-size: calc(1.0625rem * var(--reader-scale, 1));
     line-height: 1.8;
   }
 
   .mode-reading .passage-header-chapter {
     font-size: 2.5rem;
+  }
+
+  /* Too narrow for columns: stack the translations under each verse,
+     each one tagged with its translation */
+  .parallel-versions {
+    display: none;
+  }
+
+  .parallel-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 0.85rem 0.75rem;
+  }
+
+  .parallel-cell + .parallel-cell::before {
+    display: none;
+  }
+
+  .parallel-cell-version {
+    display: block;
+    margin-bottom: 0.1rem;
+    font-family: var(--font-ui);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.4;
+    color: var(--text-tertiary);
+  }
+
+  .parallel-cell.missing {
+    display: none;
   }
 }

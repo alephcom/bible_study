@@ -13,9 +13,22 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap"
     />
+    <script>
+      // Apply the saved reading theme before first paint to avoid a flash
+      (function () {
+        var theme = 'auto';
+        try {
+          theme = (JSON.parse(localStorage.getItem('reader-settings')) || {}).theme || 'auto';
+        } catch (e) {}
+        if (['light', 'sepia', 'dark'].indexOf(theme) === -1) {
+          theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <title>Bible Study Tool</title>
-    <script type="module" crossorigin src="/assets/index-Oa5KoKEO.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BQvpQwYV.css">
+    <script type="module" crossorigin src="/assets/index-B_LvS-14.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DiogcDb3.css">
   </head>
   <body>
     <div id="root"></div>

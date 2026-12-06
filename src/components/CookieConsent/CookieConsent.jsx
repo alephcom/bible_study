@@ -32,14 +32,11 @@ function CookieConsent() {
   }
 
   return (
-    <div className="cookie-consent">
+    <div className="cookie-consent" role="region" aria-label={t('cookieConsent.title')}>
       <div className="cookie-consent-content">
-        <div className="cookie-consent-text">
-          <h3>{t('cookieConsent.title')}</h3>
-          <p>
-            {t('cookieConsent.message')}
-          </p>
-        </div>
+        <p className="cookie-consent-text">
+          {t('cookieConsent.message')}
+        </p>
         <div className="cookie-consent-actions">
           <button
             onClick={handleDecline}

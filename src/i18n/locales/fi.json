@@ -28,7 +28,8 @@
     "searching": "Haetaan...",
     "alertSelectBible": "Valitse vähintään yksi Raamattuversio",
     "alertEnterReference": "Anna Raamattu-viite",
-    "alertEnterSearch": "Anna hakusanat"
+    "alertEnterSearch": "Anna hakusanat",
+    "edit": "Muokkaa"
   },
   "bibleSelector": {
     "loading": "Ladataan Raamattuversioita...",
@@ -81,5 +82,19 @@
     "message": "Käytämme evästeitä muistaaksesi valitsemasi Raamattuversiot paremman käyttökokemuksen vuoksi. Yksityistietoja ei kerätä eikä jaeta.",
     "accept": "Hyväksy",
     "decline": "Hylkää"
+  },
+  "reader": {
+    "settings": "Lukuasetukset",
+    "textSize": "Tekstin koko",
+    "decrease": "Pienempi teksti",
+    "increase": "Suurempi teksti",
+    "layout": "Asettelu",
+    "paragraph": "Kappale",
+    "verseByVerse": "Jae per rivi",
+    "theme": "Teema",
+    "themeAuto": "Auto",
+    "themeLight": "Vaalea",
+    "themeSepia": "Seepia",
+    "themeDark": "Tumma"
   }
 }

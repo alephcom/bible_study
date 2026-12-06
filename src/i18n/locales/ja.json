@@ -28,7 +28,8 @@
     "searching": "検索中...",
     "alertSelectBible": "少なくとも1つの聖書バージョンを選択してください",
     "alertEnterReference": "聖書の参照を入力してください",
-    "alertEnterSearch": "検索語を入力してください"
+    "alertEnterSearch": "検索語を入力してください",
+    "edit": "編集"
   },
   "bibleSelector": {
     "loading": "聖書のバージョンを読み込み中...",
@@ -81,5 +82,19 @@
     "message": "より良い体験のために、選択した聖書のバージョンを記憶するためにCookieを使用しています。個人情報は収集または共有されません。",
     "accept": "同意する",
     "decline": "拒否する"
+  },
+  "reader": {
+    "settings": "読書設定",
+    "textSize": "文字サイズ",
+    "decrease": "文字を小さく",
+    "increase": "文字を大きく",
+    "layout": "レイアウト",
+    "paragraph": "段落",
+    "verseByVerse": "1行に1節",
+    "theme": "テーマ",
+    "themeAuto": "自動",
+    "themeLight": "ライト",
+    "themeSepia": "セピア",
+    "themeDark": "ダーク"
   }
 }

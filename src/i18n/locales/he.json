@@ -28,7 +28,8 @@
     "searching": "מחפש...",
     "alertSelectBible": "אנא בחר לפחות גרסת תנ\"ך אחת",
     "alertEnterReference": "אנא הכנס הפניה מקראית",
-    "alertEnterSearch": "אנא הכנס מונחי חיפוש"
+    "alertEnterSearch": "אנא הכנס מונחי חיפוש",
+    "edit": "עריכה"
   },
   "bibleSelector": {
     "loading": "טוען גרסאות תנ\"ך...",
@@ -81,5 +82,19 @@
     "message": "אנו משתמשים בעוגיות כדי לזכור את גרסאות התנ\"ך שבחרת לחווייה טובה יותר. לא נאספת או משותפת שום מידע אישי.",
     "accept": "מסכים",
     "decline": "דוחה"
+  },
+  "reader": {
+    "settings": "הגדרות קריאה",
+    "textSize": "גודל טקסט",
+    "decrease": "טקסט קטן יותר",
+    "increase": "טקסט גדול יותר",
+    "layout": "פריסה",
+    "paragraph": "פסקה",
+    "verseByVerse": "פסוק בכל שורה",
+    "theme": "ערכת נושא",
+    "themeAuto": "אוטומטי",
+    "themeLight": "בהיר",
+    "themeSepia": "ספיה",
+    "themeDark": "כהה"
   }
 }

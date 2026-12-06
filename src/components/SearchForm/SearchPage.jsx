@@ -123,6 +123,9 @@ function SearchPage() {
   const [searchTerms, setSearchTerms] = useState(null)
   const [isSearch, setIsSearch] = useState(false)
   const [metadata, setMetadata] = useState(null)
+  // Once a passage is on screen the form folds down to a one-line summary
+  const [formCollapsed, setFormCollapsed] = useState(false)
+  const [activeQuery, setActiveQuery] = useState('')
 
   // Browse state
   const [books, setBooks] = useState([])
@@ -266,6 +269,7 @@ function SearchPage() {
     setResults(null)
     setSearchTerms(options.search ? options.search.split(/\s+/) : null)
     setIsSearch(true)
+    setActiveQuery(options.search || '')
 
     // Update URL
     updateUrlState({
@@ -290,11 +294,14 @@ function SearchPage() {
       if (result.success) {
         setResults(result.results || {})
         setMetadata(result.metadata)
+        setFormCollapsed(true)
       } else {
         setError(result.error?.message || 'Search failed')
         setResults(null)
+        setFormCollapsed(false)
       }
     } catch (err) {
+      setFormCollapsed(false)
       setError(err.message || 'An error occurred during search')
       setResults(null)
     } finally {
@@ -308,6 +315,7 @@ function SearchPage() {
     setResults(null)
     setSearchTerms(null)
     setIsSearch(false) // This is for lookup, not search
+    setActiveQuery(options.reference || '')
 
     // Update URL
     updateUrlState({
@@ -329,11 +337,14 @@ function SearchPage() {
       if (result.success) {
         setResults(result.results || {})
         setMetadata(result.metadata)
+        setFormCollapsed(true)
       } else {
         setError(result.error?.message || 'Passage lookup failed')
         setResults(null)
+        setFormCollapsed(false)
       }
     } catch (err) {
+      setFormCollapsed(false)
       setError(err.message || 'An error occurred during passage lookup')
       setResults(null)
     } finally {
@@ -464,6 +475,8 @@ function SearchPage() {
               setActiveTab('lookup')
               setResults(null)
               setError(null)
+              setFormCollapsed(false)
+              setActiveQuery('')
               updateUrlState({
                 tab: 'lookup',
                 search: null,
@@ -483,6 +496,8 @@ function SearchPage() {
               setActiveTab('search')
               setResults(null)
               setError(null)
+              setFormCollapsed(false)
+              setActiveQuery('')
               updateUrlState({
                 tab: 'search',
                 ref: null,
@@ -502,6 +517,8 @@ function SearchPage() {
               setActiveTab('browse')
               setResults(null)
               setError(null)
+              setFormCollapsed(false)
+              setActiveQuery('')
               updateUrlState({
                 tab: 'browse',
                 ref: null,
@@ -523,6 +540,10 @@ function SearchPage() {
               selectedBibles={selectedBibles}
               onBibleSelectionChange={handleBibleSelectionChange}
               loading={loading}
+              collapsed={formCollapsed && !loading && !error && !!results}
+              onExpand={() => setFormCollapsed(false)}
+              activeQuery={activeQuery}
+              bibleInfo={bibleInfo}
               defaultSearchType="reference"
             />
             {loading && (
@@ -567,6 +588,10 @@ function SearchPage() {
               selectedBibles={selectedBibles}
               onBibleSelectionChange={handleBibleSelectionChange}
               loading={loading}
+              collapsed={formCollapsed && !loading && !error && !!results}
+              onExpand={() => setFormCollapsed(false)}
+              activeQuery={activeQuery}
+              bibleInfo={bibleInfo}
               defaultSearchType="search"
             />
 
