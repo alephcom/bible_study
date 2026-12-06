@@ -4,12 +4,17 @@
     "footer": {
       "poweredBy": "Работает на BibleSuperSearch API",
       "githubRepo": "Репозиторий GitHub"
-    }
+    },
+    "language": "Язык"
   },
   "tabs": {
     "lookup": "Найти ссылку",
     "search": "Поиск по ключевому слову",
-    "browse": "Просмотр"
+    "browse": "Просмотр",
+    "lookupShort": "Ссылка"
+  },
+  "home": {
+    "suggestions": "Попробуйте отрывок"
   },
   "searchForm": {
     "bibleReference": "Библейская ссылка:",
@@ -28,7 +33,8 @@
     "searching": "Поиск...",
     "alertSelectBible": "Пожалуйста, выберите хотя бы одну версию Библии",
     "alertEnterReference": "Пожалуйста, введите библейскую ссылку",
-    "alertEnterSearch": "Пожалуйста, введите поисковые термины"
+    "alertEnterSearch": "Пожалуйста, введите поисковые термины",
+    "edit": "Изменить"
   },
   "bibleSelector": {
     "loading": "Загрузка версий Библии...",
@@ -81,5 +87,19 @@
     "message": "Мы используем файлы cookie для запоминания выбранных вами версий Библии для лучшего опыта. Никакая личная информация не собирается и не передается.",
     "accept": "Принять",
     "decline": "Отклонить"
+  },
+  "reader": {
+    "settings": "Настройки чтения",
+    "textSize": "Размер текста",
+    "decrease": "Уменьшить текст",
+    "increase": "Увеличить текст",
+    "layout": "Вид",
+    "paragraph": "Абзац",
+    "verseByVerse": "Стих в строке",
+    "theme": "Тема",
+    "themeAuto": "Авто",
+    "themeLight": "Светлая",
+    "themeSepia": "Сепия",
+    "themeDark": "Тёмная"
   }
 }

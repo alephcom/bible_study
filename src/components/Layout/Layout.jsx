@@ -1,5 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import CookieConsent from '../CookieConsent/CookieConsent'
+import ReaderControls from '../ReaderControls/ReaderControls'
+import LanguageSwitcher from '../LanguageSwitcher/LanguageSwitcher'
 import './Layout.css'
 
 function Logo() {
@@ -30,6 +32,8 @@ function Layout({ children }) {
             <Logo />
             <span className="layout-title">{t('app.title')}</span>
           </a>
+          <LanguageSwitcher />
+          <ReaderControls />
         </div>
       </header>
       <main className="layout-main">

@@ -4,12 +4,17 @@
     "footer": {
       "poweredBy": "Con tecnología de BibleSuperSearch API",
       "githubRepo": "Repositorio de GitHub"
-    }
+    },
+    "language": "Idioma"
   },
   "tabs": {
     "lookup": "Buscar Referencia",
     "search": "Búsqueda por Palabra",
-    "browse": "Navegar"
+    "browse": "Navegar",
+    "lookupShort": "Consultar"
+  },
+  "home": {
+    "suggestions": "Prueba un pasaje"
   },
   "searchForm": {
     "bibleReference": "Referencia Bíblica:",
@@ -28,7 +33,8 @@
     "searching": "Buscando...",
     "alertSelectBible": "Por favor seleccione al menos una versión de la Biblia",
     "alertEnterReference": "Por favor ingrese una referencia bíblica",
-    "alertEnterSearch": "Por favor ingrese términos de búsqueda"
+    "alertEnterSearch": "Por favor ingrese términos de búsqueda",
+    "edit": "Editar"
   },
   "bibleSelector": {
     "loading": "Cargando versiones de la Biblia...",
@@ -81,6 +87,19 @@
     "message": "Utilizamos cookies para recordar sus versiones de la Biblia seleccionadas para una mejor experiencia. No se recopila ni comparte información personal.",
     "accept": "Aceptar",
     "decline": "Rechazar"
+  },
+  "reader": {
+    "settings": "Ajustes de lectura",
+    "textSize": "Tamaño del texto",
+    "decrease": "Texto más pequeño",
+    "increase": "Texto más grande",
+    "layout": "Diseño",
+    "paragraph": "Párrafo",
+    "verseByVerse": "Un versículo por línea",
+    "theme": "Tema",
+    "themeAuto": "Auto",
+    "themeLight": "Claro",
+    "themeSepia": "Sepia",
+    "themeDark": "Oscuro"
   }
 }
-

@@ -4,12 +4,17 @@
     "footer": {
       "poweredBy": "Didukung oleh BibleSuperSearch API",
       "githubRepo": "Repositori GitHub"
-    }
+    },
+    "language": "Bahasa"
   },
   "tabs": {
     "lookup": "Cari Referensi",
     "search": "Pencarian Kata Kunci",
-    "browse": "Jelajahi"
+    "browse": "Jelajahi",
+    "lookupShort": "Referensi"
+  },
+  "home": {
+    "suggestions": "Coba sebuah perikop"
   },
   "searchForm": {
     "bibleReference": "Referensi Alkitab:",
@@ -28,7 +33,8 @@
     "searching": "Mencari...",
     "alertSelectBible": "Silakan pilih setidaknya satu versi Alkitab",
     "alertEnterReference": "Silakan masukkan referensi Alkitab",
-    "alertEnterSearch": "Silakan masukkan istilah pencarian"
+    "alertEnterSearch": "Silakan masukkan istilah pencarian",
+    "edit": "Ubah"
   },
   "bibleSelector": {
     "loading": "Memuat versi Alkitab...",
@@ -81,5 +87,19 @@
     "message": "Kami menggunakan cookie untuk mengingat versi Alkitab yang Anda pilih untuk pengalaman yang lebih baik. Tidak ada informasi pribadi yang dikumpulkan atau dibagikan.",
     "accept": "Terima",
     "decline": "Tolak"
+  },
+  "reader": {
+    "settings": "Pengaturan baca",
+    "textSize": "Ukuran teks",
+    "decrease": "Teks lebih kecil",
+    "increase": "Teks lebih besar",
+    "layout": "Tata letak",
+    "paragraph": "Paragraf",
+    "verseByVerse": "Satu ayat per baris",
+    "theme": "Tema",
+    "themeAuto": "Otomatis",
+    "themeLight": "Terang",
+    "themeSepia": "Sepia",
+    "themeDark": "Gelap"
   }
 }
