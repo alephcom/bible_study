@@ -4,12 +4,17 @@
     "footer": {
       "poweredBy": "Drivs av BibleSuperSearch API",
       "githubRepo": "GitHub-förvar"
-    }
+    },
+    "language": "Språk"
   },
   "tabs": {
     "lookup": "Sök Referens",
     "search": "Nyckelordssökning",
-    "browse": "Bläddra"
+    "browse": "Bläddra",
+    "lookupShort": "Slå upp"
+  },
+  "home": {
+    "suggestions": "Prova ett bibelställe"
   },
   "searchForm": {
     "bibleReference": "Bibelreferens:",

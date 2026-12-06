@@ -138,6 +138,8 @@ function extractVerses(passages, module) {
 
     const moduleVerses = passage.verses[module]
     const bookName = passage.book_name || passage.book_short || 'Unknown'
+    // "3:16" (as opposed to "3") means only part of the chapter was asked for
+    const partial = typeof passage.chapter_verse === 'string' && passage.chapter_verse.includes(':')
 
     // Iterate through chapters
     Object.keys(moduleVerses).forEach(chapterNum => {
@@ -151,6 +153,7 @@ function extractVerses(passages, module) {
           book_name: bookName,
           chapter: parseInt(chapterNum, 10),
           verse: parseInt(verseNum, 10),
+          partial,
         })
       })
     })
@@ -164,6 +167,28 @@ function extractVerses(passages, module) {
   })
 
   return extractedVerses
+}
+
+/**
+ * Heading for a chapter group: just the chapter number for a whole chapter,
+ * or chapter and verses ("3:16", "3:16–18") when only part of it is shown
+ */
+function chapterLabel(chapter, verseNumbers, partial) {
+  if (!partial || verseNumbers.length === 0) {
+    return String(chapter)
+  }
+
+  const first = verseNumbers[0]
+  const last = verseNumbers[verseNumbers.length - 1]
+  if (first === last) {
+    return `${chapter}:${first}`
+  }
+
+  const contiguous = verseNumbers.length === last - first + 1
+  if (!contiguous && verseNumbers.length <= 4) {
+    return `${chapter}:${verseNumbers.join(', ')}`
+  }
+  return `${chapter}:${first}\u2013${last}`
 }
 
 /**
@@ -187,8 +212,13 @@ function alignVerses(columns) {
           book: verse.book_name,
           bookOrder: verse.book || 0,
           chapter: verse.chapter,
+          partial: false,
           rows: new Map(),
         })
+      }
+
+      if (verse.partial) {
+        chapters.get(chapterKey).partial = true
       }
 
       const rows = chapters.get(chapterKey).rows
@@ -236,11 +266,13 @@ function ParallelPassage({ columns, highlight, searchTerms }) {
           ))}
         </div>
 
-        {chapters.map(({ key, book, chapter, rows }) => (
+        {chapters.map(({ key, book, chapter, partial, rows }) => (
           <div key={key} className="passage-chapter">
             <h3 className="passage-header">
               <span className="passage-header-book">{book}</span>{' '}
-              <span className="passage-header-chapter">{chapter}</span>
+              <span className="passage-header-chapter">
+                {highlight ? chapter : chapterLabel(chapter, rows.map(row => row.number), partial)}
+              </span>
             </h3>
             <div className="passage-verses parallel-verses">
               {rows.map(row => (
@@ -252,11 +284,13 @@ function ParallelPassage({ columns, highlight, searchTerms }) {
                         <span className="parallel-cell-version">{formatBibleModule(module)}</span>
                         <span className="visually-hidden">{name}: </span>
                         {verse ? (
-                          <VerseDisplay
-                            verse={verse}
-                            highlight={highlight}
-                            searchTerms={searchTerms}
-                          />
+                          <span className="parallel-cell-text" dir="auto">
+                            <VerseDisplay
+                              verse={verse}
+                              highlight={highlight}
+                              searchTerms={searchTerms}
+                            />
+                          </span>
                         ) : (
                           <span className="parallel-cell-empty" aria-hidden="true">—</span>
                         )}
@@ -304,9 +338,11 @@ function PassageList({ passages, module, highlight, searchTerms }) {
           <div key={key} className="passage-chapter">
             <h3 className="passage-header">
               <span className="passage-header-book">{book}</span>{' '}
-              <span className="passage-header-chapter">{chapter}</span>
+              <span className="passage-header-chapter">
+                {highlight ? chapter : chapterLabel(chapter, verses.map(v => v.verse), verses.some(v => v.partial))}
+              </span>
             </h3>
-            <div className="passage-verses">
+            <div className="passage-verses" dir="auto">
               {verses.map((verse, index) => (
                 <VerseDisplay
                   key={`${verse.chapter}-${verse.verse}-${index}`}

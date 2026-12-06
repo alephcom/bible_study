@@ -10,10 +10,16 @@
  * Design tokens
  * Warm "paper and ink" palette with a deep wine accent and gold highlights.
  * UI text uses Inter; scripture uses Literata, a serif designed for long reading.
+ * Fonts are self-hosted (see main.jsx). Literata covers Latin, Greek and Cyrillic;
+ * the Noto faces take over for Hebrew, Arabic, Devanagari and Thai, and Chinese,
+ * Japanese and Korean fall through to the reader's own system serif.
  */
 :root {
-  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-  --font-scripture: 'Literata', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Noto Serif', serif;
+  --font-ui: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-scripture: 'Literata Variable', 'Literata', 'Noto Serif Hebrew Variable', 'Noto Naskh Arabic Variable',
+    'Noto Serif Devanagari Variable', 'Noto Serif Thai Variable', 'Iowan Old Style', 'Palatino Linotype',
+    Palatino, Georgia, 'Noto Serif', 'Noto Serif CJK SC', 'Songti SC', 'Hiragino Mincho ProN', 'Yu Mincho',
+    'AppleMyungjo', 'Batang', serif;
 
   /* Accent */
   --primary: #8a2c3b;
@@ -21,6 +27,9 @@
   --primary-light: #b45465;
   --primary-soft: #f6e8ea;
   --primary-ring: rgba(138, 44, 59, 0.18);
+  /* Solid accent surfaces (buttons, logo); kept separate so dark mode can stay deep */
+  --primary-fill: #8a2c3b;
+  --primary-fill-hover: #6e1f2c;
   --gold: #b8892e;
   --gold-soft: #f7ecd4;
 
@@ -91,6 +100,8 @@
   --primary-light: #a64d5c;
   --primary-soft: #ead3c4;
   --primary-ring: rgba(125, 42, 54, 0.2);
+  --primary-fill: #7d2a36;
+  --primary-fill-hover: #631d29;
   --gold: #a17420;
   --gold-soft: #ecd9ac;
 
@@ -129,6 +140,8 @@
   --primary-light: #f0aab4;
   --primary-soft: rgba(224, 138, 151, 0.12);
   --primary-ring: rgba(224, 138, 151, 0.28);
+  --primary-fill: #94323f;
+  --primary-fill-hover: #a83c4b;
   --gold: #d9b467;
   --gold-soft: rgba(217, 180, 103, 0.12);
 
@@ -141,7 +154,7 @@
   --text-primary: #efe7dc;
   --text-secondary: #b6aa9c;
   --text-tertiary: #857a6e;
-  --text-on-primary: #1d1214;
+  --text-on-primary: #fbeff0;
 
   --border: #342d28;
   --border-light: #2a2420;
@@ -264,7 +277,7 @@ input[type='radio'] {
 
 /* Shared buttons */
 .btn-primary {
-  background: var(--primary);
+  background: var(--primary-fill);
   color: var(--text-on-primary);
   padding: 0.75rem 1.5rem;
   font-weight: 600;
@@ -272,7 +285,7 @@ input[type='radio'] {
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--primary-dark);
+  background: var(--primary-fill-hover);
   box-shadow: var(--shadow-md);
 }
 

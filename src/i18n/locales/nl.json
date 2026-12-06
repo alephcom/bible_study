@@ -4,12 +4,17 @@
     "footer": {
       "poweredBy": "Aangedreven door BibleSuperSearch API",
       "githubRepo": "GitHub Repository"
-    }
+    },
+    "language": "Taal"
   },
   "tabs": {
     "lookup": "Referentie Opzoeken",
     "search": "Zoeken op Trefwoord",
-    "browse": "Bladeren"
+    "browse": "Bladeren",
+    "lookupShort": "Opzoeken"
+  },
+  "home": {
+    "suggestions": "Probeer een passage"
   },
   "searchForm": {
     "bibleReference": "Bijbelreferentie:",

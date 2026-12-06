@@ -98,6 +98,11 @@
   display: none;
 }
 
+/* Own block so each translation takes its own text direction */
+.parallel-cell-text {
+  display: block;
+}
+
 .parallel-cell-empty {
   color: var(--text-tertiary);
 }
@@ -175,6 +180,7 @@
   font-size: 3rem;
   line-height: 1;
   font-weight: 400;
+  font-variant-numeric: lining-nums;
 }
 
 .mode-reading .passage-header::after {
@@ -214,7 +220,7 @@
   opacity: 0.85;
   vertical-align: 0.55em;
   line-height: 0;
-  margin-right: 0.2em;
+  margin-inline-end: 0.2em;
   font-variant-numeric: tabular-nums;
   user-select: none;
 }
@@ -236,7 +242,7 @@
 }
 
 .mode-reading .passage-verse:first-child .verse-number {
-  margin-left: 0;
+  margin-inline-start: 0;
 }
 
 /* Parallel rows carry the hover highlight instead of single verses */
@@ -277,7 +283,7 @@
   font-size: 0.75rem;
   vertical-align: baseline;
   line-height: 1.2;
-  text-align: right;
+  text-align: end;
 }
 
 .single.mode-results .verse-text {

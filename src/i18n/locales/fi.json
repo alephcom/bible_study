@@ -4,12 +4,17 @@
     "footer": {
       "poweredBy": "Rahoittanut BibleSuperSearch API",
       "githubRepo": "GitHub-arkisto"
-    }
+    },
+    "language": "Kieli"
   },
   "tabs": {
     "lookup": "Hae Viite",
     "search": "Avainsana Haku",
-    "browse": "Selaa"
+    "browse": "Selaa",
+    "lookupShort": "Viite"
+  },
+  "home": {
+    "suggestions": "Kokeile raamatunkohtaa"
   },
   "searchForm": {
     "bibleReference": "Raamattu Viite:",

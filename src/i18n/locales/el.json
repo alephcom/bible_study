@@ -4,12 +4,17 @@
     "footer": {
       "poweredBy": "Τροφοδοτείται από BibleSuperSearch API",
       "githubRepo": "Αποθήκη GitHub"
-    }
+    },
+    "language": "Γλώσσα"
   },
   "tabs": {
     "lookup": "Αναζήτηση Αναφοράς",
     "search": "Αναζήτηση με Λέξη-Κλειδί",
-    "browse": "Περιήγηση"
+    "browse": "Περιήγηση",
+    "lookupShort": "Αναφορά"
+  },
+  "home": {
+    "suggestions": "Δοκιμάστε ένα χωρίο"
   },
   "searchForm": {
     "bibleReference": "Βιβλική Αναφορά:",

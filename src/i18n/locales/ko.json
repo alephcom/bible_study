@@ -4,12 +4,17 @@
     "footer": {
       "poweredBy": "BibleSuperSearch API 제공",
       "githubRepo": "GitHub 저장소"
-    }
+    },
+    "language": "언어"
   },
   "tabs": {
     "lookup": "참조 조회",
     "search": "키워드 검색",
-    "browse": "탐색"
+    "browse": "탐색",
+    "lookupShort": "조회"
+  },
+  "home": {
+    "suggestions": "구절 살펴보기"
   },
   "searchForm": {
     "bibleReference": "성경 참조:",

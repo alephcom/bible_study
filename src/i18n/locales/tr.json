@@ -4,12 +4,17 @@
     "footer": {
       "poweredBy": "BibleSuperSearch API ile desteklenmektedir",
       "githubRepo": "GitHub Deposu"
-    }
+    },
+    "language": "Dil"
   },
   "tabs": {
     "lookup": "Referans Ara",
     "search": "Anahtar Kelime Arama",
-    "browse": "Gözat"
+    "browse": "Gözat",
+    "lookupShort": "Referans"
+  },
+  "home": {
+    "suggestions": "Bir bölüm deneyin"
   },
   "searchForm": {
     "bibleReference": "İncil Referansı:",

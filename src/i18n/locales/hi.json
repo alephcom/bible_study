@@ -4,12 +4,17 @@
     "footer": {
       "poweredBy": "BibleSuperSearch API द्वारा संचालित",
       "githubRepo": "GitHub रिपॉजिटरी"
-    }
+    },
+    "language": "भाषा"
   },
   "tabs": {
     "lookup": "संदर्भ खोजें",
     "search": "कीवर्ड खोज",
-    "browse": "ब्राउज़ करें"
+    "browse": "ब्राउज़ करें",
+    "lookupShort": "संदर्भ"
+  },
+  "home": {
+    "suggestions": "एक अंश आज़माएँ"
   },
   "searchForm": {
     "bibleReference": "बाइबल संदर्भ:",

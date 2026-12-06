@@ -4,12 +4,17 @@
     "footer": {
       "poweredBy": "Alimentat de BibleSuperSearch API",
       "githubRepo": "Repository GitHub"
-    }
+    },
+    "language": "Limbă"
   },
   "tabs": {
     "lookup": "Căutare Referință",
     "search": "Căutare după Cuvinte Cheie",
-    "browse": "Răsfoire"
+    "browse": "Răsfoire",
+    "lookupShort": "Referință"
+  },
+  "home": {
+    "suggestions": "Încearcă un pasaj"
   },
   "searchForm": {
     "bibleReference": "Referință Biblică:",

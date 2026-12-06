@@ -4,12 +4,17 @@
     "footer": {
       "poweredBy": "BibleSuperSearch API által működtetve",
       "githubRepo": "GitHub Tároló"
-    }
+    },
+    "language": "Nyelv"
   },
   "tabs": {
     "lookup": "Hivatkozás Keresése",
     "search": "Kulcsszó Keresés",
-    "browse": "Böngészés"
+    "browse": "Böngészés",
+    "lookupShort": "Hivatkozás"
+  },
+  "home": {
+    "suggestions": "Próbáljon ki egy igeszakaszt"
   },
   "searchForm": {
     "bibleReference": "Bibliai Hivatkozás:",

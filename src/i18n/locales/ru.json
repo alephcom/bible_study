@@ -4,12 +4,17 @@
     "footer": {
       "poweredBy": "Работает на BibleSuperSearch API",
       "githubRepo": "Репозиторий GitHub"
-    }
+    },
+    "language": "Язык"
   },
   "tabs": {
     "lookup": "Найти ссылку",
     "search": "Поиск по ключевому слову",
-    "browse": "Просмотр"
+    "browse": "Просмотр",
+    "lookupShort": "Ссылка"
+  },
+  "home": {
+    "suggestions": "Попробуйте отрывок"
   },
   "searchForm": {
     "bibleReference": "Библейская ссылка:",

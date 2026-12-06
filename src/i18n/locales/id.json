@@ -4,12 +4,17 @@
     "footer": {
       "poweredBy": "Didukung oleh BibleSuperSearch API",
       "githubRepo": "Repositori GitHub"
-    }
+    },
+    "language": "Bahasa"
   },
   "tabs": {
     "lookup": "Cari Referensi",
     "search": "Pencarian Kata Kunci",
-    "browse": "Jelajahi"
+    "browse": "Jelajahi",
+    "lookupShort": "Referensi"
+  },
+  "home": {
+    "suggestions": "Coba sebuah perikop"
   },
   "searchForm": {
     "bibleReference": "Referensi Alkitab:",

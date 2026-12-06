@@ -4,12 +4,17 @@
     "footer": {
       "poweredBy": "由 BibleSuperSearch API 提供支持",
       "githubRepo": "GitHub 仓库"
-    }
+    },
+    "language": "语言"
   },
   "tabs": {
     "lookup": "查找参考",
     "search": "关键字搜索",
-    "browse": "浏览"
+    "browse": "浏览",
+    "lookupShort": "查找"
+  },
+  "home": {
+    "suggestions": "试试这些经文"
   },
   "searchForm": {
     "bibleReference": "圣经参考：",

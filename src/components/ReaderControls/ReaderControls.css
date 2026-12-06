@@ -1,6 +1,6 @@
 .reader-controls {
   position: relative;
-  margin-inline-start: auto;
+  flex-shrink: 0;
 }
 
 .reader-controls-toggle {
@@ -14,6 +14,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-full);
   line-height: 36px;
+  direction: ltr;
 }
 
 .reader-controls-toggle:hover,

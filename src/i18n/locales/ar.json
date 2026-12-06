@@ -4,12 +4,17 @@
     "footer": {
       "poweredBy": "مدعوم بواسطة BibleSuperSearch API",
       "githubRepo": "مستودع GitHub"
-    }
+    },
+    "language": "اللغة"
   },
   "tabs": {
     "lookup": "البحث عن مرجع",
     "search": "البحث عن كلمة مفتاحية",
-    "browse": "تصفح"
+    "browse": "تصفح",
+    "lookupShort": "مرجع"
+  },
+  "home": {
+    "suggestions": "جرّب مقطعًا"
   },
   "searchForm": {
     "bibleReference": "مرجع الكتاب المقدس:",

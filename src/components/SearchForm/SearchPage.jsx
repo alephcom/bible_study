@@ -5,6 +5,7 @@ import SearchForm from './SearchForm'
 import PassageDisplay from '../PassageDisplay/PassageDisplay'
 import SearchResults from '../SearchResults/SearchResults'
 import BibleSelector from '../BibleSelector/BibleSelector'
+import BrowseNavigator from '../BrowseNavigator/BrowseNavigator'
 import { search, lookupPassage, getBooks, getBibles } from '../../services/api'
 import { getSelectedBibles, saveSelectedBibles, hasCookieConsent } from '../../utils/cookies'
 import { getBibleDisplayName } from '../../utils/bibleInfo'
@@ -12,6 +13,18 @@ import { getDefaultBibleModules } from '../../utils/language'
 import { getUrlState, buildUrlState } from '../../utils/urlState'
 import { cleanLabel } from '../../utils/formatters'
 import './SearchPage.css'
+
+// Well-known passages offered on the empty Lookup screen: [book id, English name, chapter/verses]
+const SUGGESTED_PASSAGES = [
+  [43, 'John', '3:16'],
+  [19, 'Psalms', '23'],
+  [45, 'Romans', '8'],
+  [46, '1 Corinthians', '13'],
+  [40, 'Matthew', '5'],
+  [1, 'Genesis', '1'],
+  [23, 'Isaiah', '53'],
+  [50, 'Philippians', '4:4-9'],
+]
 
 function SearchPage() {
   const { t } = useTranslation()
@@ -169,11 +182,13 @@ function SearchPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedBibles.length, urlStateLoaded.current])
 
-  // Load books when browsing tab is active
+  // Load the book list up front: Browse needs it, and the suggested
+  // passages use it to show book names the way the API spells them
   useEffect(() => {
-    if (activeTab === 'browse' && books.length === 0) {
+    if (books.length === 0) {
       loadBooks()
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeTab])
 
   // Load browse state from URL after books are loaded
@@ -362,35 +377,24 @@ function SearchPage() {
     updateUrlState({ bibles })
   }
 
-  const handleBookChange = (bookId) => {
-    const book = books.find(b => b.id === parseInt(bookId, 10))
-    if (book) {
+  const handleBookChapterSelect = (book, chapter) => {
+    if (!book) return
+
+    const chapterNum = parseInt(chapter, 10) || 1
+    if (!selectedBook || selectedBook.id !== book.id) {
       setSelectedBook(book)
-      setSelectedChapter(1)
       setChapters(Array.from({ length: book.chapters }, (_, i) => i + 1))
       setResults(null)
-      // Update URL
-      updateUrlState({
-        tab: 'browse',
-        book: book.name,
-        chapter: 1,
-        ref: null,
-        search: null,
-      })
     }
-  }
-
-  const handleChapterChange = (chapter) => {
-    const chapterNum = parseInt(chapter, 10)
     setSelectedChapter(chapterNum)
     // Update URL
-    if (selectedBook) {
-      updateUrlState({
-        tab: 'browse',
-        book: selectedBook.name,
-        chapter: chapterNum,
-      })
-    }
+    updateUrlState({
+      tab: 'browse',
+      book: book.name,
+      chapter: chapterNum,
+      ref: null,
+      search: null,
+    })
   }
 
   const handlePreviousChapter = () => {
@@ -453,10 +457,6 @@ function SearchPage() {
     }
   }
 
-  // Group books by Testament
-  const oldTestament = books.filter(b => b.id <= 39)
-  const newTestament = books.filter(b => b.id > 39 && b.id <= 66)
-  
   // Find current book index for navigation
   const currentBookIndex = selectedBook ? books.findIndex(b => b.id === selectedBook.id) : -1
   const isFirstBook = currentBookIndex === 0
@@ -486,7 +486,8 @@ function SearchPage() {
             }}
           >
             <svg className="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>
-            <span>{t('tabs.lookup')}</span>
+            <span className="tab-label-full">{t('tabs.lookup')}</span>
+            <span className="tab-label-short">{t('tabs.lookupShort')}</span>
           </button>
           <button
             role="tab"
@@ -507,7 +508,8 @@ function SearchPage() {
             }}
           >
             <svg className="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <span>{t('tabs.search')}</span>
+            <span className="tab-label-full">{t('tabs.search')}</span>
+            <span className="tab-label-short">{t('searchForm.search')}</span>
           </button>
           <button
             role="tab"
@@ -564,6 +566,34 @@ function SearchPage() {
                     ))}
                   </ul>
                 )}
+              </div>
+            )}
+
+            {!loading && !error && !results && (
+              <div className="suggestions">
+                <p className="suggestions-label">{t('home.suggestions')}</p>
+                <div className="suggestions-list">
+                  {SUGGESTED_PASSAGES.map(([bookId, fallbackName, verses]) => {
+                    const bookName = books.find(b => b.id === bookId)?.name || fallbackName
+                    const reference = `${bookName} ${verses}`
+                    return (
+                      <button
+                        key={reference}
+                        type="button"
+                        className="suggestion-chip"
+                        dir="auto"
+                        disabled={selectedBibles.length === 0}
+                        onClick={() => handlePassageLookup({
+                          reference,
+                          bible: selectedBibles,
+                          context: false,
+                        })}
+                      >
+                        {reference}
+                      </button>
+                    )
+                  })}
+                </div>
               </div>
             )}
 
@@ -633,92 +663,17 @@ function SearchPage() {
         {activeTab === 'browse' && (
           <>
             <div className="browse-controls">
-              <div className="browse-selectors">
-                <div className="browser-selector-group">
-                  <label htmlFor="book-select">{cleanLabel(t('browse.book'))}</label>
-                  <div className="book-navigation">
-                    <button
-                      onClick={handlePreviousBook}
-                      disabled={loadingBooks || books.length === 0 || isFirstBook}
-                      className="book-nav-button"
-                      title={t('browse.previousBook')}
-                    >
-                      «
-                    </button>
-                    <select
-                      id="book-select"
-                      value={selectedBook?.id || ''}
-                      onChange={(e) => handleBookChange(e.target.value)}
-                      className="browser-select"
-                      disabled={loadingBooks || books.length === 0}
-                    >
-                      <option value="">{t('browse.selectBook')}</option>
-                      {oldTestament.length > 0 && (
-                        <optgroup label={t('browse.oldTestament')}>
-                          {oldTestament.map(book => (
-                            <option key={book.id} value={book.id}>
-                              {book.name}
-                            </option>
-                          ))}
-                        </optgroup>
-                      )}
-                      {newTestament.length > 0 && (
-                        <optgroup label={t('browse.newTestament')}>
-                          {newTestament.map(book => (
-                            <option key={book.id} value={book.id}>
-                              {book.name}
-                            </option>
-                          ))}
-                        </optgroup>
-                      )}
-                    </select>
-                    <button
-                      onClick={handleNextBook}
-                      disabled={loadingBooks || books.length === 0 || isLastBook}
-                      className="book-nav-button"
-                      title={t('browse.nextBook')}
-                    >
-                      »
-                    </button>
-                  </div>
-                </div>
-
-                {selectedBook && (
-                  <div className="browser-selector-group">
-                    <label htmlFor="chapter-select">{cleanLabel(t('browse.chapter'))}</label>
-                    <div className="chapter-navigation">
-                      <button
-                        onClick={handlePreviousChapter}
-                        disabled={!selectedBook || (selectedChapter <= 1 && isFirstBook)}
-                        className="chapter-nav-button"
-                        title={t('browse.previousChapter')}
-                      >
-                        ‹
-                      </button>
-                      <select
-                        id="chapter-select"
-                        value={selectedChapter}
-                        onChange={(e) => handleChapterChange(e.target.value)}
-                        className="browser-select"
-                      >
-                        {chapters.map(ch => (
-                          <option key={ch} value={ch}>
-                            {ch}
-                          </option>
-                        ))}
-                      </select>
-                      <button
-                        onClick={handleNextChapter}
-                        disabled={!selectedBook || (selectedChapter >= selectedBook.chapters && isLastBook)}
-                        className="chapter-nav-button"
-                        title={t('browse.nextChapter')}
-                      >
-                        ›
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </div>
+              <BrowseNavigator
+                books={books}
+                selectedBook={selectedBook}
+                selectedChapter={selectedChapter}
+                loading={loadingBooks}
+                onSelect={handleBookChapterSelect}
+                onPreviousBook={handlePreviousBook}
+                onNextBook={handleNextBook}
+                onPreviousChapter={handlePreviousChapter}
+                onNextChapter={handleNextChapter}
+              />
 
               <div className="browse-bible-selector">
                 <BibleSelector
@@ -763,18 +718,22 @@ function SearchPage() {
                     onClick={handlePreviousChapter}
                     disabled={selectedChapter <= 1 && isFirstBook}
                     className="chapter-pager-button"
+                    aria-label={t('browse.previousChapter')}
                   >
-                    <span aria-hidden="true">←</span> {t('browse.previousChapter')}
+                    <span className="nav-arrow" aria-hidden="true">←</span>
+                    <span className="chapter-pager-label">{t('browse.previousChapter')}</span>
                   </button>
-                  <span className="chapter-pager-current">
+                  <span className="chapter-pager-current" dir="auto">
                     {selectedBook.name} {selectedChapter}
                   </span>
                   <button
                     onClick={handleNextChapter}
                     disabled={selectedChapter >= selectedBook.chapters && isLastBook}
                     className="chapter-pager-button"
+                    aria-label={t('browse.nextChapter')}
                   >
-                    {t('browse.nextChapter')} <span aria-hidden="true">→</span>
+                    <span className="chapter-pager-label">{t('browse.nextChapter')}</span>
+                    <span className="nav-arrow" aria-hidden="true">→</span>
                   </button>
                 </nav>
               </div>

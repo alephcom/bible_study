@@ -4,12 +4,17 @@
     "footer": {
       "poweredBy": "Được hỗ trợ bởi BibleSuperSearch API",
       "githubRepo": "Kho lưu trữ GitHub"
-    }
+    },
+    "language": "Ngôn ngữ"
   },
   "tabs": {
     "lookup": "Tra Cứu Tham Chiếu",
     "search": "Tìm Kiếm Từ Khóa",
-    "browse": "Duyệt"
+    "browse": "Duyệt",
+    "lookupShort": "Tra cứu"
+  },
+  "home": {
+    "suggestions": "Thử một đoạn Kinh Thánh"
   },
   "searchForm": {
     "bibleReference": "Tham Chiếu Kinh Thánh:",

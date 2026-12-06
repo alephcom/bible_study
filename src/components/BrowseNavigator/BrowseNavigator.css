@@ -1,0 +1,101 @@
+/* Grid picker that opens under the book / chapter buttons */
+.browse-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-light);
+  animation: fadeIn 0.2s var(--ease);
+}
+
+.browse-picker-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.browse-picker-heading {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.browse-picker-back {
+  padding: 0.3rem 0.8rem 0.3rem 0.6rem;
+  gap: 0.4rem;
+  font-family: var(--font-scripture);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-full);
+}
+
+.browse-picker-back:hover {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.browse-picker-books {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 0.35rem;
+}
+
+.browse-picker-chapters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+  gap: 0.35rem;
+}
+
+.browse-picker-book,
+.browse-picker-chapter {
+  min-height: 40px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: var(--bg-sunken);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+}
+
+.browse-picker-book {
+  padding: 0.4rem 0.65rem;
+  justify-content: flex-start;
+  text-align: start;
+  line-height: 1.25;
+}
+
+.browse-picker-chapter {
+  font-variant-numeric: tabular-nums;
+}
+
+.browse-picker-book:hover,
+.browse-picker-chapter:hover {
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-color: var(--primary-light);
+}
+
+.browse-picker-book.current,
+.browse-picker-chapter.current {
+  color: var(--text-on-primary);
+  background: var(--primary-fill);
+  border-color: var(--primary-fill);
+  font-weight: 600;
+}
+
+@media (max-width: 560px) {
+  .browse-picker-books {
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  }
+
+  .browse-picker-book {
+    font-size: 0.8125rem;
+    padding: 0.4rem 0.5rem;
+  }
+}

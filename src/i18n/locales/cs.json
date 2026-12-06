@@ -4,12 +4,17 @@
     "footer": {
       "poweredBy": "Poháněno BibleSuperSearch API",
       "githubRepo": "GitHub Repozitář"
-    }
+    },
+    "language": "Jazyk"
   },
   "tabs": {
     "lookup": "Vyhledat Odkaz",
     "search": "Vyhledávání podle Klíčového Slova",
-    "browse": "Procházet"
+    "browse": "Procházet",
+    "lookupShort": "Odkaz"
+  },
+  "home": {
+    "suggestions": "Vyzkoušejte pasáž"
   },
   "searchForm": {
     "bibleReference": "Biblický Odkaz:",

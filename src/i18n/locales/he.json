@@ -4,12 +4,17 @@
     "footer": {
       "poweredBy": "מופעל על ידי BibleSuperSearch API",
       "githubRepo": "מאגר GitHub"
-    }
+    },
+    "language": "שפה"
   },
   "tabs": {
     "lookup": "חיפוש הפניה",
     "search": "חיפוש מילות מפתח",
-    "browse": "עיון"
+    "browse": "עיון",
+    "lookupShort": "הפניה"
+  },
+  "home": {
+    "suggestions": "נסו קטע"
   },
   "searchForm": {
     "bibleReference": "הפניה מקראית:",

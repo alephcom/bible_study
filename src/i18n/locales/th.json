@@ -4,12 +4,17 @@
     "footer": {
       "poweredBy": "ขับเคลื่อนโดย BibleSuperSearch API",
       "githubRepo": "คลัง GitHub"
-    }
+    },
+    "language": "ภาษา"
   },
   "tabs": {
     "lookup": "ค้นหาอ้างอิง",
     "search": "ค้นหาคำสำคัญ",
-    "browse": "เรียกดู"
+    "browse": "เรียกดู",
+    "lookupShort": "อ้างอิง"
+  },
+  "home": {
+    "suggestions": "ลองอ่านข้อพระคัมภีร์"
   },
   "searchForm": {
     "bibleReference": "อ้างอิงพระคัมภีร์:",

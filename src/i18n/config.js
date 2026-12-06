@@ -65,6 +65,8 @@ i18n
   .init({
     resources,
     fallbackLng: 'en',
+    supportedLngs: Object.keys(resources),
+    nonExplicitSupportedLngs: true,
     debug: false,
     interpolation: {
       escapeValue: false, // React already escapes values
@@ -74,6 +76,26 @@ i18n
       caches: ['localStorage'],
     },
   })
+
+// Keep <html lang> and text direction in step with the interface language
+const syncDocumentLanguage = (lng) => {
+  if (typeof document === 'undefined' || !lng) return
+  document.documentElement.lang = lng
+  document.documentElement.dir = i18n.dir(lng)
+}
+
+syncDocumentLanguage(i18n.resolvedLanguage || i18n.language)
+i18n.on('languageChanged', () => syncDocumentLanguage(i18n.resolvedLanguage || i18n.language))
+
+/** Interface languages, each named in its own language */
+export const LANGUAGES = [
+  ['en', 'English'], ['es', 'Español'], ['fr', 'Français'], ['de', 'Deutsch'], ['pt', 'Português'],
+  ['it', 'Italiano'], ['nl', 'Nederlands'], ['da', 'Dansk'], ['no', 'Norsk'], ['sv', 'Svenska'],
+  ['fi', 'Suomi'], ['pl', 'Polski'], ['cs', 'Čeština'], ['hu', 'Magyar'], ['ro', 'Română'],
+  ['el', 'Ελληνικά'], ['ru', 'Русский'], ['tr', 'Türkçe'], ['he', 'עברית'], ['ar', 'العربية'],
+  ['hi', 'हिन्दी'], ['th', 'ไทย'], ['vi', 'Tiếng Việt'], ['id', 'Bahasa Indonesia'], ['zh', '中文'],
+  ['ja', '日本語'], ['ko', '한국어'],
+]
 
 export default i18n
 

@@ -4,12 +4,17 @@
     "footer": {
       "poweredBy": "Zasilane przez BibleSuperSearch API",
       "githubRepo": "Repozytorium GitHub"
-    }
+    },
+    "language": "Język"
   },
   "tabs": {
     "lookup": "Wyszukaj Odniesienie",
     "search": "Wyszukiwanie Słów Kluczowych",
-    "browse": "Przeglądaj"
+    "browse": "Przeglądaj",
+    "lookupShort": "Odniesienie"
+  },
+  "home": {
+    "suggestions": "Wypróbuj fragment"
   },
   "searchForm": {
     "bibleReference": "Odniesienie Biblijne:",

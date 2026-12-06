@@ -102,7 +102,7 @@ function SearchForm({
             ? <path d="M6 3h12v18l-6-4.5L6 21z" />
             : <><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></>}
         </svg>
-        <span className="search-form-summary-query">{activeQuery}</span>
+        <span className="search-form-summary-query" dir="auto">{activeQuery}</span>
         <span className="search-form-summary-versions">{versions.join(' · ')}</span>
         <span className="search-form-summary-edit">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" /></svg>

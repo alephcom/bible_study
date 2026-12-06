@@ -4,12 +4,17 @@
     "footer": {
       "poweredBy": "Propulsé par BibleSuperSearch API",
       "githubRepo": "Dépôt GitHub"
-    }
+    },
+    "language": "Langue"
   },
   "tabs": {
     "lookup": "Rechercher Référence",
     "search": "Recherche par Mot-clé",
-    "browse": "Parcourir"
+    "browse": "Parcourir",
+    "lookupShort": "Référence"
+  },
+  "home": {
+    "suggestions": "Essayez un passage"
   },
   "searchForm": {
     "bibleReference": "Référence Biblique :",

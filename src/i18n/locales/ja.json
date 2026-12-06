@@ -4,12 +4,17 @@
     "footer": {
       "poweredBy": "BibleSuperSearch API 提供",
       "githubRepo": "GitHub リポジトリ"
-    }
+    },
+    "language": "言語"
   },
   "tabs": {
     "lookup": "参照を検索",
     "search": "キーワード検索",
-    "browse": "閲覧"
+    "browse": "閲覧",
+    "lookupShort": "参照"
+  },
+  "home": {
+    "suggestions": "聖句を試す"
   },
   "searchForm": {
     "bibleReference": "聖書の参照：",
