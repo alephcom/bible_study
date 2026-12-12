@@ -4,12 +4,17 @@
     "footer": {
       "poweredBy": "BibleSuperSearch API által működtetve",
       "githubRepo": "GitHub Tároló"
-    }
+    },
+    "language": "Nyelv"
   },
   "tabs": {
     "lookup": "Hivatkozás Keresése",
     "search": "Kulcsszó Keresés",
-    "browse": "Böngészés"
+    "browse": "Böngészés",
+    "lookupShort": "Hivatkozás"
+  },
+  "home": {
+    "suggestions": "Próbáljon ki egy igeszakaszt"
   },
   "searchForm": {
     "bibleReference": "Bibliai Hivatkozás:",
@@ -28,7 +33,8 @@
     "searching": "Keresés...",
     "alertSelectBible": "Kérjük, válasszon ki legalább egy bibliaverziót",
     "alertEnterReference": "Kérjük, adjon meg egy bibliai hivatkozást",
-    "alertEnterSearch": "Kérjük, adja meg a keresési kifejezéseket"
+    "alertEnterSearch": "Kérjük, adja meg a keresési kifejezéseket",
+    "edit": "Szerkesztés"
   },
   "bibleSelector": {
     "loading": "Bibliaverziók betöltése...",
@@ -81,5 +87,19 @@
     "message": "Sütiket használunk a kiválasztott bibliaverziók megjegyzésére a jobb élmény érdekében. Nem gyűjtünk vagy osztunk meg személyes információkat.",
     "accept": "Elfogad",
     "decline": "Elutasít"
+  },
+  "reader": {
+    "settings": "Olvasási beállítások",
+    "textSize": "Szövegméret",
+    "decrease": "Kisebb szöveg",
+    "increase": "Nagyobb szöveg",
+    "layout": "Elrendezés",
+    "paragraph": "Bekezdés",
+    "verseByVerse": "Soronként egy vers",
+    "theme": "Téma",
+    "themeAuto": "Auto",
+    "themeLight": "Világos",
+    "themeSepia": "Szépia",
+    "themeDark": "Sötét"
   }
 }

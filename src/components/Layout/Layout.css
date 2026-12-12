@@ -24,6 +24,18 @@
   padding: 0.75rem 1.5rem;
   display: flex;
   align-items: center;
+  gap: 0.5rem;
+}
+
+.layout-brand {
+  margin-inline-end: auto;
+  min-width: 0;
+}
+
+.layout-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .layout-brand {
@@ -40,7 +52,7 @@
 .layout-logo {
   width: 34px;
   height: 34px;
-  color: var(--primary);
+  color: var(--primary-fill);
   flex-shrink: 0;
   filter: drop-shadow(0 2px 4px rgba(60, 20, 20, 0.15));
 }
@@ -92,10 +104,8 @@
   text-decoration-color: currentColor;
 }
 
-@media (prefers-color-scheme: dark) {
-  .layout-logo {
-    filter: none;
-  }
+[data-theme='dark'] .layout-logo {
+  filter: none;
 }
 
 @media (max-width: 640px) {
@@ -114,5 +124,16 @@
 
   .layout-main {
     padding: 1.25rem 1rem 3rem;
+  }
+}
+
+/* Leave room for the cookie bar so it never hides the footer */
+.layout:has(.cookie-consent) .layout-footer {
+  padding-bottom: 5rem;
+}
+
+@media (max-width: 640px) {
+  .layout:has(.cookie-consent) .layout-footer {
+    padding-bottom: 9.5rem;
   }
 }

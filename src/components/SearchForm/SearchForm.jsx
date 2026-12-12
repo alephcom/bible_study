@@ -1,10 +1,22 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import BibleSelector from '../BibleSelector/BibleSelector'
 import { cleanLabel } from '../../utils/formatters'
+import { formatBibleModule } from '../../utils/bibleInfo'
 import './SearchForm.css'
 
-function SearchForm({ onSearch, onPassageLookup, selectedBibles, onBibleSelectionChange, loading = false, defaultSearchType = null }) {
+function SearchForm({
+  onSearch,
+  onPassageLookup,
+  selectedBibles,
+  onBibleSelectionChange,
+  loading = false,
+  defaultSearchType = null,
+  collapsed = false,
+  onExpand = null,
+  activeQuery = '',
+  bibleInfo = null,
+}) {
   const { t } = useTranslation()
   const [searchType, setSearchType] = useState(defaultSearchType || 'reference') // 'reference' or 'search'
   
@@ -18,6 +30,33 @@ function SearchForm({ onSearch, onPassageLookup, selectedBibles, onBibleSelectio
   const [searchTerm, setSearchTerm] = useState('')
   const [context, setContext] = useState(false)
   const [contextRange, setContextRange] = useState(3)
+  const inputRef = useRef(null)
+  const focusOnExpand = useRef(false)
+
+  // Keep the input in step with the passage on screen (e.g. when opened from a shared link)
+  useEffect(() => {
+    if (!activeQuery) return
+    if (searchType === 'reference') {
+      setReference(activeQuery)
+    } else {
+      setSearchTerm(activeQuery)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeQuery])
+
+  // After the summary bar is opened again, put the cursor back in the input
+  useEffect(() => {
+    if (!collapsed && focusOnExpand.current) {
+      focusOnExpand.current = false
+      inputRef.current?.focus()
+      inputRef.current?.select()
+    }
+  }, [collapsed])
+
+  const handleExpand = () => {
+    focusOnExpand.current = true
+    onExpand?.()
+  }
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -51,6 +90,26 @@ function SearchForm({ onSearch, onPassageLookup, selectedBibles, onBibleSelectio
         context_range: context ? contextRange : undefined,
       })
     }
+  }
+
+  if (collapsed) {
+    const versions = selectedBibles.map(module => bibleInfo?.[module] || formatBibleModule(module))
+
+    return (
+      <button type="button" className="search-form-summary" onClick={handleExpand}>
+        <svg className="search-form-summary-icon" viewBox="0 0 24 24" aria-hidden="true">
+          {searchType === 'reference'
+            ? <path d="M6 3h12v18l-6-4.5L6 21z" />
+            : <><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></>}
+        </svg>
+        <span className="search-form-summary-query" dir="auto">{activeQuery}</span>
+        <span className="search-form-summary-versions">{versions.join(' · ')}</span>
+        <span className="search-form-summary-edit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" /></svg>
+          {t('searchForm.edit')}
+        </span>
+      </button>
+    )
   }
 
   return (
@@ -94,6 +153,7 @@ function SearchForm({ onSearch, onPassageLookup, selectedBibles, onBibleSelectio
             {searchType === 'reference' ? (
               <input
                 id="reference"
+                ref={inputRef}
                 type="text"
                 value={reference}
                 onChange={(e) => setReference(e.target.value)}
@@ -105,6 +165,7 @@ function SearchForm({ onSearch, onPassageLookup, selectedBibles, onBibleSelectio
             ) : (
               <input
                 id="search"
+                ref={inputRef}
                 type="search"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}

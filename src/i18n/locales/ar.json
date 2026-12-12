@@ -4,12 +4,17 @@
     "footer": {
       "poweredBy": "مدعوم بواسطة BibleSuperSearch API",
       "githubRepo": "مستودع GitHub"
-    }
+    },
+    "language": "اللغة"
   },
   "tabs": {
     "lookup": "البحث عن مرجع",
     "search": "البحث عن كلمة مفتاحية",
-    "browse": "تصفح"
+    "browse": "تصفح",
+    "lookupShort": "مرجع"
+  },
+  "home": {
+    "suggestions": "جرّب مقطعًا"
   },
   "searchForm": {
     "bibleReference": "مرجع الكتاب المقدس:",
@@ -28,7 +33,8 @@
     "searching": "جارٍ البحث...",
     "alertSelectBible": "الرجاء اختيار نسخة واحدة على الأقل من الكتاب المقدس",
     "alertEnterReference": "الرجاء إدخال مرجع من الكتاب المقدس",
-    "alertEnterSearch": "الرجاء إدخال كلمات البحث"
+    "alertEnterSearch": "الرجاء إدخال كلمات البحث",
+    "edit": "تعديل"
   },
   "bibleSelector": {
     "loading": "جارٍ تحميل نسخ الكتاب المقدس...",
@@ -81,5 +87,19 @@
     "message": "نستخدم ملفات تعريف الارتباط لتذكر نسخ الكتاب المقدس التي اخترتها للحصول على تجربة أفضل. لا يتم جمع أو مشاركة أي معلومات شخصية.",
     "accept": "قبول",
     "decline": "رفض"
+  },
+  "reader": {
+    "settings": "إعدادات القراءة",
+    "textSize": "حجم النص",
+    "decrease": "نص أصغر",
+    "increase": "نص أكبر",
+    "layout": "التخطيط",
+    "paragraph": "فقرة",
+    "verseByVerse": "آية في كل سطر",
+    "theme": "المظهر",
+    "themeAuto": "تلقائي",
+    "themeLight": "فاتح",
+    "themeSepia": "بني داكن",
+    "themeDark": "داكن"
   }
 }

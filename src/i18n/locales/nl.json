@@ -4,12 +4,17 @@
     "footer": {
       "poweredBy": "Aangedreven door BibleSuperSearch API",
       "githubRepo": "GitHub Repository"
-    }
+    },
+    "language": "Taal"
   },
   "tabs": {
     "lookup": "Referentie Opzoeken",
     "search": "Zoeken op Trefwoord",
-    "browse": "Bladeren"
+    "browse": "Bladeren",
+    "lookupShort": "Opzoeken"
+  },
+  "home": {
+    "suggestions": "Probeer een passage"
   },
   "searchForm": {
     "bibleReference": "Bijbelreferentie:",
@@ -28,7 +33,8 @@
     "searching": "Zoeken...",
     "alertSelectBible": "Selecteer ten minste één bijbelversie",
     "alertEnterReference": "Voer een bijbelreferentie in",
-    "alertEnterSearch": "Voer zoektermen in"
+    "alertEnterSearch": "Voer zoektermen in",
+    "edit": "Bewerken"
   },
   "bibleSelector": {
     "loading": "Bijbelversies laden...",
@@ -81,5 +87,19 @@
     "message": "We gebruiken cookies om uw geselecteerde bijbelversies te onthouden voor een betere ervaring. Er worden geen persoonlijke gegevens verzameld of gedeeld.",
     "accept": "Accepteren",
     "decline": "Weigeren"
+  },
+  "reader": {
+    "settings": "Leesinstellingen",
+    "textSize": "Tekstgrootte",
+    "decrease": "Kleinere tekst",
+    "increase": "Grotere tekst",
+    "layout": "Indeling",
+    "paragraph": "Alinea",
+    "verseByVerse": "Eén vers per regel",
+    "theme": "Thema",
+    "themeAuto": "Auto",
+    "themeLight": "Licht",
+    "themeSepia": "Sepia",
+    "themeDark": "Donker"
   }
 }

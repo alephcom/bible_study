@@ -4,12 +4,17 @@
     "footer": {
       "poweredBy": "BibleSuperSearch API द्वारा संचालित",
       "githubRepo": "GitHub रिपॉजिटरी"
-    }
+    },
+    "language": "भाषा"
   },
   "tabs": {
     "lookup": "संदर्भ खोजें",
     "search": "कीवर्ड खोज",
-    "browse": "ब्राउज़ करें"
+    "browse": "ब्राउज़ करें",
+    "lookupShort": "संदर्भ"
+  },
+  "home": {
+    "suggestions": "एक अंश आज़माएँ"
   },
   "searchForm": {
     "bibleReference": "बाइबल संदर्भ:",
@@ -28,7 +33,8 @@
     "searching": "खोज रहे हैं...",
     "alertSelectBible": "कृपया कम से कम एक बाइबल संस्करण चुनें",
     "alertEnterReference": "कृपया एक बाइबल संदर्भ दर्ज करें",
-    "alertEnterSearch": "कृपया खोज शब्द दर्ज करें"
+    "alertEnterSearch": "कृपया खोज शब्द दर्ज करें",
+    "edit": "संपादित करें"
   },
   "bibleSelector": {
     "loading": "बाइबल संस्करण लोड हो रहे हैं...",
@@ -81,5 +87,19 @@
     "message": "हम बेहतर अनुभव के लिए आपके चुने गए बाइबल संस्करणों को याद रखने के लिए कुकीज़ का उपयोग करते हैं। कोई व्यक्तिगत जानकारी एकत्र या साझा नहीं की जाती।",
     "accept": "स्वीकार करें",
     "decline": "अस्वीकार करें"
+  },
+  "reader": {
+    "settings": "पठन सेटिंग्स",
+    "textSize": "पाठ का आकार",
+    "decrease": "छोटा पाठ",
+    "increase": "बड़ा पाठ",
+    "layout": "लेआउट",
+    "paragraph": "अनुच्छेद",
+    "verseByVerse": "प्रति पंक्ति एक आयत",
+    "theme": "थीम",
+    "themeAuto": "स्वतः",
+    "themeLight": "हल्का",
+    "themeSepia": "सेपिया",
+    "themeDark": "गहरा"
   }
 }

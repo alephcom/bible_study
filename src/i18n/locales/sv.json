@@ -4,12 +4,17 @@
     "footer": {
       "poweredBy": "Drivs av BibleSuperSearch API",
       "githubRepo": "GitHub-förvar"
-    }
+    },
+    "language": "Språk"
   },
   "tabs": {
     "lookup": "Sök Referens",
     "search": "Nyckelordssökning",
-    "browse": "Bläddra"
+    "browse": "Bläddra",
+    "lookupShort": "Slå upp"
+  },
+  "home": {
+    "suggestions": "Prova ett bibelställe"
   },
   "searchForm": {
     "bibleReference": "Bibelreferens:",
@@ -28,7 +33,8 @@
     "searching": "Söker...",
     "alertSelectBible": "Vänligen välj minst en bibelversion",
     "alertEnterReference": "Vänligen ange en bibelreferens",
-    "alertEnterSearch": "Vänligen ange sökord"
+    "alertEnterSearch": "Vänligen ange sökord",
+    "edit": "Redigera"
   },
   "bibleSelector": {
     "loading": "Laddar bibelversioner...",
@@ -81,5 +87,19 @@
     "message": "Vi använder cookies för att komma ihåg dina valda bibelversioner för en bättre upplevelse. Ingen personlig information samlas in eller delas.",
     "accept": "Godkänn",
     "decline": "Avvisa"
+  },
+  "reader": {
+    "settings": "Läsinställningar",
+    "textSize": "Textstorlek",
+    "decrease": "Mindre text",
+    "increase": "Större text",
+    "layout": "Layout",
+    "paragraph": "Stycke",
+    "verseByVerse": "En vers per rad",
+    "theme": "Tema",
+    "themeAuto": "Auto",
+    "themeLight": "Ljust",
+    "themeSepia": "Sepia",
+    "themeDark": "Mörkt"
   }
 }

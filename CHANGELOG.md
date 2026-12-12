@@ -13,11 +13,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Search results keep one verse per row, with refined keyword highlights
   - Segmented tab control with icons; larger reference/search input; options and submit share one row
   - Restyled Bible version chips and dropdown; custom book/chapter selects
-  - Floating cookie card instead of a full-width bar
+  - Cookie notice is a slim bar along the bottom edge
   - Reworked dark mode across all components; reduced-motion support
 
 ### Added
-- Previous/next chapter buttons below chapters in Browse
+- Previous/next chapter buttons in Browse, floating at the bottom of the window while reading
+- Reading settings in the header: text size, verse-per-line layout, and auto/light/sepia/dark themes
+- Language switcher in the header for all 27 interface languages
+- Right-to-left layout for Arabic and Hebrew; scripture takes its own direction from its text
+- Parallel translations aligned one row per verse (stacked per verse on small screens)
+- Lookup/search form folds to a one-line summary once a passage is shown
+- Suggested passages on the empty Lookup screen
+- Book and chapter grid picker in Browse, replacing the dropdowns
+- Partial lookups show their verses in the heading (e.g. "John 3:16")
+- Self-hosted fonts (no Google Fonts request), with Hebrew, Arabic, Devanagari and Thai scripture faces
+
+### Removed
+- Unused `BibleBrowser` component
 - App logo and favicon
 
 ### Fixed

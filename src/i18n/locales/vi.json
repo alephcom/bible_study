@@ -4,12 +4,17 @@
     "footer": {
       "poweredBy": "Được hỗ trợ bởi BibleSuperSearch API",
       "githubRepo": "Kho lưu trữ GitHub"
-    }
+    },
+    "language": "Ngôn ngữ"
   },
   "tabs": {
     "lookup": "Tra Cứu Tham Chiếu",
     "search": "Tìm Kiếm Từ Khóa",
-    "browse": "Duyệt"
+    "browse": "Duyệt",
+    "lookupShort": "Tra cứu"
+  },
+  "home": {
+    "suggestions": "Thử một đoạn Kinh Thánh"
   },
   "searchForm": {
     "bibleReference": "Tham Chiếu Kinh Thánh:",
@@ -28,7 +33,8 @@
     "searching": "Đang tìm kiếm...",
     "alertSelectBible": "Vui lòng chọn ít nhất một phiên bản Kinh Thánh",
     "alertEnterReference": "Vui lòng nhập tham chiếu Kinh Thánh",
-    "alertEnterSearch": "Vui lòng nhập từ khóa tìm kiếm"
+    "alertEnterSearch": "Vui lòng nhập từ khóa tìm kiếm",
+    "edit": "Sửa"
   },
   "bibleSelector": {
     "loading": "Đang tải các phiên bản Kinh Thánh...",
@@ -81,5 +87,19 @@
     "message": "Chúng tôi sử dụng cookie để ghi nhớ các phiên bản Kinh Thánh bạn đã chọn để có trải nghiệm tốt hơn. Không có thông tin cá nhân nào được thu thập hoặc chia sẻ.",
     "accept": "Chấp Nhận",
     "decline": "Từ Chối"
+  },
+  "reader": {
+    "settings": "Cài đặt đọc",
+    "textSize": "Cỡ chữ",
+    "decrease": "Chữ nhỏ hơn",
+    "increase": "Chữ lớn hơn",
+    "layout": "Bố cục",
+    "paragraph": "Đoạn văn",
+    "verseByVerse": "Mỗi câu một dòng",
+    "theme": "Giao diện",
+    "themeAuto": "Tự động",
+    "themeLight": "Sáng",
+    "themeSepia": "Nâu đỏ",
+    "themeDark": "Tối"
   }
 }
